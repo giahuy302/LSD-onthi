@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn thi Lịch sử Đảng</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231F3FB5'/%3E%3Cpath d='M10 16.5l4.2 4.2L22.5 12' fill='none' stroke='white' stroke-width='3.2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F4F5FA;--surface:#FFF;--ink:#1A2038;--muted:#565D77;--line:#D9DCE8;
+  --print:#A8274B;--print-line:#E9BECA;--print-wash:#FCF2F5;
+  --pen:#1F3FB5;--on-pen:#FFF;--pen-wash:#E9EDFC;--pen-mid:#B4C3F7;
+  --ok:#13703C;--ok-wash:#E5F4EA;--bad:#C2261B;--bad-wash:#FCEAE8;--mark:#FFEF9E;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#11131B;--surface:#1A1D29;--ink:#E6E8F2;--muted:#A3A9BF;--line:#333849;
+  --print:#F29DB3;--print-line:#553543;--print-wash:#241B24;
+  --pen:#9BB0FF;--on-pen:#10142A;--pen-wash:#232A48;--pen-mid:#3D4C8F;
+  --ok:#74D49B;--ok-wash:#16301F;--bad:#FF958B;--bad-wash:#3A1E1D;--mark:#5C4F14;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif}
+h1,h2,h3{line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:1.75rem;font-weight:750;letter-spacing:-.01em}
+h2{font-size:1.25rem;font-weight:700}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--pen)}
+mark{background:var(--mark);color:inherit;padding:.05em .2em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* đầu trang */
+.top{background:var(--surface);border-bottom:3px double var(--print-line);z-index:5}
+.top-in{max-width:1160px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+.brand{font-weight:750;line-height:1.3;color:var(--print);text-decoration:none;margin-right:auto}
+.brand span{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
+.nav{display:flex;gap:4px}
+.nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.97rem;white-space:nowrap}
+.nav a:hover{background:var(--pen-wash)}
+.nav a[aria-current]{background:var(--pen);color:var(--on-pen);font-weight:600}
+main{max-width:1160px;margin:auto;padding:32px 24px 72px}
+.head{display:grid;gap:8px;margin-bottom:24px;max-width:70ch}
+
+/* nút */
+.btn{border:1.5px solid var(--pen);background:transparent;color:var(--pen);border-radius:6px;padding:9px 16px;font-weight:600;line-height:1.4;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--pen-wash)}
+.btn.main{background:var(--pen);color:var(--on-pen)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.good{border-color:var(--ok);color:var(--ok)}.btn.good:hover{background:var(--ok-wash)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}.btn.bad:hover{background:var(--bad-wash)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{border:0;background:none;padding:6px 0;color:var(--pen);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top .link{font-size:.9rem}
+
+/* chọn nhóm */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.chip span,.chipb{display:block;border:1.5px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 14px;line-height:1.4}
+.chip input:checked+span,.chipb[aria-pressed=true],.chipb[aria-current]{border-color:var(--pen);background:var(--pen-wash);color:var(--pen);font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--pen);outline-offset:2px}
+.chipb{text-decoration:none;color:inherit}
+.chipb:hover,.chip:hover span{border-color:var(--pen)}
+
+/* phiếu 95 câu */
+.sheet{background:var(--surface);border:1.5px solid var(--print-line);padding:8px 24px 20px;margin-top:28px}
+.part{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;padding:18px 0 20px;border-bottom:1.5px solid var(--print-line)}
+.part>h2{grid-column:1/-1;color:var(--print);font-size:1.06rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.part>h2::before{content:"";width:18px;height:9px;background:var(--ink);flex:none}
+.part>h2 .small{font-weight:400;color:var(--muted)}
+.blk p{font-size:.9rem;color:var(--muted);margin-bottom:8px;line-height:1.45}
+.blk p b{color:var(--ink)}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:350px}
+.cell{aspect-ratio:1;border:1.5px solid var(--print-line);border-radius:50%;background:none;color:var(--print);font-size:.8rem;line-height:1;padding:0;display:grid;place-items:center;font-variant-numeric:tabular-nums;text-decoration:none}
+.cell:hover{border-color:var(--pen);background:var(--pen-wash)}
+.cell.l1{border-color:var(--pen);color:var(--pen);background:var(--pen-wash)}
+.cell.l2{border-color:var(--pen);color:var(--ink);background:var(--pen-mid);font-weight:600}
+.cell.l3{border-color:var(--pen);color:var(--on-pen);background:var(--pen);font-weight:600}
+.cell.no{position:relative;border:2px solid var(--bad);color:var(--bad);font-weight:700;background:var(--bad-wash)}
+.cell.no::after{content:"✕";position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:var(--bad);color:var(--surface);font-size:9px;line-height:14px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:.9rem;color:var(--muted);padding-top:14px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:7px;border:1.5px solid var(--print-line)}
+.legend i.l1{background:var(--pen-wash);border-color:var(--pen)}.legend i.l2{background:var(--pen-mid);border-color:var(--pen)}.legend i.l3{background:var(--pen);border-color:var(--pen)}
+.legend i.no{position:relative;border:2px solid var(--bad);background:var(--bad-wash)}
+.legend i.no::after{content:"✕";position:absolute;top:-5px;right:-6px;width:11px;height:11px;border-radius:50%;background:var(--bad);color:var(--surface);font:700 7px/11px sans-serif;text-align:center}
+.legend .link{margin-left:auto}
+.resume{background:var(--pen-wash);border-radius:6px;padding:14px 18px;margin-top:20px;justify-content:space-between}
+
+/* hôm nay */
+.home{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:40px;align-items:start}
+.side{display:grid;gap:8px;border-left:3px double var(--print-line);padding-left:22px}
+.side .find{width:100%;max-width:220px}
+.weak{margin-top:32px}
+.weak h2{margin-bottom:6px}
+.weak ul{list-style:none;margin:0;padding:0}
+.weak li{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.weak .row{gap:4px 18px}
+.keep{gap:4px 22px;margin-top:14px}
+/* thẻ lõi */
+.home .head>.chips{margin:6px 0}
+.es.kc{margin-bottom:8px;max-width:none}
+.kc>summary{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;align-items:baseline;padding:13px 22px;list-style:none}
+.kc>summary::-webkit-details-marker{display:none}
+.kc .kt::before{content:"▸";display:inline-block;width:1.1em;color:var(--print)}
+.kc[open] .kt::before{content:"▾"}
+.kc .kn{font-weight:400;color:var(--muted)}
+.kc .muted{font-weight:400}
+.mid{color:var(--print);font-weight:700;font-size:.95rem;border-top:3px double var(--print-line);padding:8px 0 14px;margin-top:14px}
+.core{margin-top:16px;gap:12px}
+.core li::marker{color:var(--print)}
+/* buổi học */
+.day{max-width:820px;margin:auto}
+.prog{height:6px;border-radius:3px;background:var(--line);margin-bottom:16px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pen)}
+.paper .ask{margin-top:18px}
+.all{margin:6px 0 0;padding-left:1.2em;display:grid;gap:6px}
+.all ul{margin:4px 0 0;padding-left:1.1em}
+.tip{margin-top:12px;max-width:70ch}
+.tip>b:first-child{background:var(--mark);padding:.05em .3em;border-radius:2px;margin-right:2px}
+.why p+p,.reveal p+p{margin-top:8px}
+.keysf{margin-bottom:14px;line-height:1.9}
+.keysf span{white-space:nowrap;margin-right:12px;font-size:.95rem}
+.keysf .g{color:var(--ok)}.keysf .x{color:var(--bad)}
+.btn.best{box-shadow:inset 0 0 0 1px currentColor}
+.frame{display:grid;gap:10px;margin-top:10px}
+.eh{margin:18px 0 6px;color:var(--print)}
+.chk.tk{align-items:flex-start;padding:6px 0}
+.chk.tk input{margin-top:5px}
+.op.ord .l{border:1.5px solid var(--line);border-radius:50%;width:28px;height:28px}
+.op.ord[aria-pressed=true] .l{background:var(--pen);border-color:var(--pen);color:var(--on-pen)}
+.pick2{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn.isr{border-color:var(--ok);color:var(--ok);background:var(--ok-wash)}
+.btn.isw{border-color:var(--bad);color:var(--bad);background:var(--bad-wash)}
+.g2{color:var(--ok)}
+.pr{display:flex;gap:12px 24px;justify-content:space-between;align-items:center}
+.pr h2{font-size:1.06rem}.pr .btn{flex:none}
+.chain{list-style:none;margin:0 0 20px;padding:0;max-width:720px}
+.chain .ev{background:var(--surface);border:1.5px solid var(--print-line);padding:11px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
+.chain .lk{border-left:2px solid var(--pen);margin:0 0 0 26px;padding:10px 0 10px 18px;color:var(--pen)}
+.cloze{border:1.5px dashed var(--print-line);background:var(--print-wash);color:var(--print);border-radius:4px;padding:0 12px;font-size:.85rem;line-height:1.5}
+.fr{margin-bottom:10px;font-size:.95rem}
+/* học */
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.learn{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:92px;display:grid;gap:2px;font-size:.93rem;line-height:1.45}
+.toc a{color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:6px}
+.toc a:hover{background:var(--pen-wash);color:var(--pen)}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px 28px;margin-bottom:20px}
+.lesson ul{margin:14px 0 0;padding-left:1.15em;display:grid;gap:9px;max-width:70ch}
+.lesson li::marker{color:var(--print)}
+.tw{overflow-x:auto;margin-top:20px}
+.lesson>.tw:first-child{margin-top:0}
+.nb{white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5}
+caption{text-align:left;font-weight:700;padding-bottom:8px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--print-line)}
+thead th{color:var(--print);border-bottom-width:2px}
+tbody th{font-weight:600}
+.rel{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.rel .cell{width:33px;flex:none}
+.rel .lab{width:100%;margin-bottom:-4px}
+.rel .set{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 220px}
+.tl{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.tl li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 20px;padding:11px 22px;border-top:1px solid var(--line);align-items:baseline}
+.tl li:first-child{border-top:0}
+.tl time,.tl .hid{font-weight:700;color:var(--print)}
+.tl .hid{border:1.5px dashed var(--print-line);background:var(--print-wash);border-radius:4px;padding:2px 10px;font-size:.9rem;justify-self:start}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:18px;align-items:center}
+.find{flex:1 1 280px;min-width:0;max-width:460px;border:1.5px solid var(--line);background:var(--surface);border-radius:6px;padding:9px 14px}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 22px;margin-bottom:10px;max-width:860px}
+.qa .a{margin-top:6px}
+.qa .a b{color:var(--ok)}
+.qn{color:var(--print);font-weight:700}
+
+/* trắc nghiệm */
+.setup{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 28px 26px;max-width:760px}
+fieldset{border:0;margin:0;padding:18px 0;border-bottom:1px solid var(--line);min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:10px;float:left;width:100%}
+legend+*{clear:both}
+.opt2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt2 .chip span{height:100%;padding:12px 16px}
+.opt2 b{display:block}
+.opt2 small{color:var(--muted);font-weight:400;font-size:.9rem;line-height:1.45;display:block}
+.chk{display:flex;gap:10px;align-items:center;padding:4px 0}
+.chk input{width:19px;height:19px;accent-color:var(--pen);flex:none}
+.mins{width:84px;border:1.5px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 10px}
+.run{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
+.run.single{grid-template-columns:minmax(0,1fr);max-width:820px}
+.bar{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-bottom:14px}
+.bar h1{font-size:1.1rem}
+.bar .clock{font-weight:700;font-size:1.1rem}
+.bar .clock.low{color:var(--bad)}
+.bar .link{margin-left:auto}
+.paper{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px 30px}
+.paper .q{font-size:1.18rem;font-weight:600;line-height:1.5;max-width:66ch}
+.paper .meta{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.ops{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.op{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;width:100%;text-align:left;border:1.5px solid transparent;background:none;border-radius:6px;padding:9px 12px 9px 6px;align-items:start;line-height:1.55}
+.op:hover{background:var(--pen-wash)}
+.op .l{position:relative;width:38px;height:27px;display:grid;place-items:center;font-weight:700}
+.op svg{position:absolute;left:0;top:-5px;width:38px;height:37px;fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round;overflow:visible}
+.op .fresh path{stroke-dasharray:130;animation:draw .32s ease-out}
+@keyframes draw{from{stroke-dashoffset:130}to{stroke-dashoffset:0}}
+.op .tag{display:block;font-size:.88rem;font-weight:700}
+.op.locked{cursor:default}.op.locked:hover{background:none}
+.op.right,.op.right:hover{background:var(--ok-wash);border-color:var(--ok)}
+.op.right .tag{color:var(--ok)}.op.right svg{stroke:var(--ok)}
+.op.wrong,.op.wrong:hover{background:var(--bad-wash);border-color:var(--bad)}
+.op.wrong .tag{color:var(--bad)}.op.wrong svg{stroke:var(--bad)}
+.why{margin-top:18px;border-top:1.5px solid var(--print-line);padding-top:14px;max-width:70ch}
+.why{scroll-margin-bottom:96px}
+.keys{margin-top:14px}
+.act{position:sticky;bottom:0;background:var(--bg);padding:14px 0;display:flex;gap:12px;align-items:center;z-index:3}
+.act .sp{margin-left:auto}
+.ans{background:var(--surface);border:1.5px solid var(--print-line);padding:12px 16px 16px;position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto}
+.ans summary{font-weight:700;color:var(--print);cursor:pointer;padding:2px 0}
+.bub{display:grid;grid-template-rows:repeat(var(--r),26px);grid-auto-flow:column;gap:1px 14px;margin-top:10px;justify-content:start}
+.bub button{display:flex;align-items:center;gap:3px;border:0;background:none;padding:2px 4px;border-radius:4px;height:26px}
+.bub button:hover{background:var(--print-wash)}
+.bub button[aria-current]{background:var(--mark)}
+.bub .n{width:24px;font-size:.82rem;text-align:right;margin-right:4px;font-variant-numeric:tabular-nums}
+.bub .flag .n{text-decoration:underline wavy var(--bad);text-underline-offset:3px;font-weight:700}
+.bub i{font-style:normal;font-size:.66rem;line-height:1;width:18px;height:18px;border:1.2px solid var(--print-line);border-radius:50%;display:grid;place-items:center;color:var(--print)}
+.bub i.p{background:var(--pen);border-color:var(--pen);color:var(--on-pen)}
+.bub i.g{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.bub i.m{border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.bub i.x{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.score{font-size:3.2rem;font-weight:800;line-height:1.1;color:var(--print)}
+.score small{font-size:1.3rem;font-weight:600;color:var(--muted)}
+.res{display:grid;gap:14px;margin-bottom:28px}
+.rv{margin-top:10px;display:grid;gap:4px}
+.rv .x{color:var(--bad)}.rv .g{color:var(--ok);font-weight:600}
+
+/* câu ngắn, tự luận */
+.card{max-width:760px}
+.card .paper{min-height:280px}
+textarea{width:100%;min-height:92px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:10px 14px;margin-top:8px;resize:vertical;line-height:1.55}
+label.lb{display:block;margin-top:18px;font-size:.93rem;color:var(--muted)}
+.reveal{margin-top:18px;border-top:1.5px solid var(--print-line);padding-top:14px}
+.reveal h2{font-size:1rem;color:var(--ok);margin-bottom:4px}
+.es{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:12px;max-width:860px}
+.es>summary{padding:18px 24px;cursor:pointer;font-weight:600;line-height:1.5}
+.es>div{padding:0 24px 24px}
+.es h3{margin:20px 0 8px;color:var(--print)}
+.es ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cue{width:100%;text-align:left;border:1.5px dashed var(--print-line);background:var(--print-wash);border-radius:6px;padding:9px 14px;line-height:1.5}
+.cue{display:flex;justify-content:space-between;gap:16px}
+.cue:hover{border-color:var(--print)}
+.pt{padding:8px 14px;border-left:3px solid var(--ok)}
+.pt ul{margin:4px 0 0;padding-left:1.2em}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:24px 26px;max-width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:rgb(10 12 24/.5)}
+dialog .row{margin-top:20px;justify-content:flex-end}
+footer{max-width:1160px;margin:auto;padding:0 24px 40px;font-size:.88rem;color:var(--muted)}
+
+@media (min-width:960px){
+  .top{position:sticky;top:0}
+  .ans summary{list-style:none;cursor:default;pointer-events:none}
+  .ans summary::-webkit-details-marker{display:none}
+}
+@media (max-width:959px){
+  html{scroll-padding-top:12px}
+  .run,.learn{grid-template-columns:minmax(0,1fr);gap:20px}
+  .toc,.keys{display:none}
+  .nav{order:3;width:100%;margin-left:-12px}
+  .ans{position:static;max-height:none}
+  .bub{column-gap:14px}
+  .part{grid-template-columns:1fr;gap:18px}
+  .home{grid-template-columns:minmax(0,1fr);gap:24px}
+  .side{border-left:0;border-top:3px double var(--print-line);padding:16px 0 0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  h1{font-size:1.45rem}
+  main{padding:22px 16px 56px}
+  .top-in{padding:10px 12px 8px}
+  .nav{margin-left:0;justify-content:space-between;gap:0}
+  .nav a{padding:8px 7px;font-size:.88rem}
+  .sheet{padding:4px 14px 16px}
+  .cells{gap:3px;max-width:none}
+  .lesson,.paper,.setup{padding:18px 16px}
+  .setup{padding-top:4px}
+  .tl li{grid-template-columns:1fr;padding:11px 16px}
+  .opt2{grid-template-columns:1fr}
+  .bub{grid-template-rows:repeat(var(--rm),34px);column-gap:8px;justify-content:space-between}
+  .bub button{height:34px}
+  .act .btn{padding:10px 13px}
+  .act{flex-wrap:wrap}
+  .pr{flex-direction:column;align-items:flex-start}
+  .legend .link{margin-left:0}
+  .stack thead{display:none}
+  .stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--print-line)}
+  .stack td,.stack tbody th{display:block;border:0;padding:1px 0}
+  .stack td[data-h]::before{content:attr(data-h) ": ";color:var(--muted)}
+}
+@media (max-width:359px){.nav{flex-wrap:wrap;justify-content:flex-start}.bub .n{width:18px}.bub{column-gap:0}.sub{gap:6px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="#hom-nay">Lịch sử Đảng Cộng sản Việt Nam<span>Theo ngân hàng câu hỏi 2026–2027</span></a>
+<nav class="nav" aria-label="Chính"><a href="#hom-nay">Hôm nay</a><a href="#hoc">Học</a><a href="#trac-nghiem">Trắc nghiệm</a><a href="#cau-ngan">Câu ngắn</a><a href="#tu-luan">Tự luận</a></nav>
+<button class="link" id="theme" data-do="theme">Nền tối</button></div></header>
+<main id="app"></main>
+<footer>Câu hỏi và đáp án lấy từ bộ ngân hàng đề của trường. Phần tóm tắt, giải thích, mẹo nhớ và câu hỏi hiểu sâu được biên soạn thêm, nếu khác với giáo trình thì theo giáo trình. Tiến độ chỉ lưu trong trình duyệt này.<span id="nosave" hidden><br><b>Trình duyệt đang chặn lưu dữ liệu, nên tiến độ sẽ mất khi đóng trang.</b></span></footer>
+<dialog id="ask" aria-labelledby="askp"><form method="dialog"><p id="askp"></p><div class="row"><button class="btn" value="no">Quay lại</button><button class="btn main" value="yes">Đồng ý</button></div></form></dialog>
+<script type="application/json" id="data">{"bank":[{"id":1,"part":1,"ch":1,"q":"Nhiệm vụ của khoa học lịch sử Đảng Cộng sản Việt Nam.","o":["Trình bày có hệ thống Cương lĩnh, đường lối của Đảng","Tái hiện tiến trình lịch sử lãnh đạo, đấu tranh của Đảng","Tổng kết lịch sử của Đảng","Tất cả các phương án đều đúng"],"k":3,"why":"Cả ba ý đều là nhiệm vụ của môn học. Giáo trình còn nêu thêm nhiệm vụ làm rõ vai trò, sức chiến đấu của các tổ chức đảng từ Trung ương đến cơ sở."},{"id":2,"part":1,"ch":1,"q":"Phương pháp nghiên cứu môn lịch sử Đảng Cộng sản Việt Nam gồm những phương pháp nào?","o":["Phương pháp lịch sử; phương pháp logic","Phương pháp lịch sử; phương pháp logic; phương pháp tổng kết thực tiễn lịch sử","Phương pháp lịch sử; phương pháp logic; phương pháp tổng kết thực tiễn lịch sử; phương pháp so sánh","Phương pháp logic; phương pháp tổng kết thực tiễn lịch sử; phương pháp so sánh"],"k":2,"why":"Phải đủ bốn phương pháp: lịch sử, logic, tổng kết thực tiễn lịch sử, so sánh. Ba phương án còn lại đều thiếu ít nhất một."},{"id":3,"part":1,"ch":1,"q":"Chức năng của khoa học Lịch sử Đảng Cộng sản Việt Nam.","o":["Chức năng nhận thức; chức năng giáo dục; chức năng dự báo và phê phán","Chức năng nhận thức; chức năng giáo dục","Chức năng giáo dục; chức năng dự báo và phê phán","Chức năng nhận thức; chức năng dự báo và phê phán"],"k":0,"why":"Đủ ba chức năng: nhận thức; giáo dục; dự báo và phê phán. Các phương án khác đều thiếu một chức năng."},{"id":4,"part":1,"ch":1,"q":"Năm 1929 ở Việt Nam đã xuất hiện các tổ chức cộng sản nào?","o":["Đông Dương Cộng sản Đảng","An Nam Cộng sản Đảng","Đông Dương Cộng sản Liên đoàn","Tất cả các phương án đều đúng"],"k":3,"why":"Đông Dương Cộng sản Đảng ra đời tháng 6-1929 ở Bắc Kỳ, An Nam Cộng sản Đảng mùa thu 1929 ở Nam Kỳ, Đông Dương Cộng sản Liên đoàn tháng 9-1929 ở Trung Kỳ."},{"id":5,"part":1,"ch":1,"q":"Hội nghị thành lập Đảng năm 1930 do ai chủ trì?","o":["Nguyễn Đức Cảnh","Trịnh Đình Cửu","Nguyễn Ái Quốc","Trần Phú"],"k":2,"why":"Nguyễn Ái Quốc chủ trì với tư cách đại biểu của Quốc tế Cộng sản. Trịnh Đình Cửu và Nguyễn Đức Cảnh dự với tư cách đại biểu Đông Dương Cộng sản Đảng."},{"id":6,"part":1,"ch":1,"q":"Đảng Cộng sản Việt Nam thành lập ngày, tháng, năm nào?","o":["Ngày 03 tháng 2 năm 1930","Ngày 06 tháng 2 năm 1930","Ngày 24 tháng 2 năm 1930","Ngày 07 tháng 3 năm 1930"],"k":0,"why":"Đại hội III (9-1960) quyết nghị lấy ngày 3-2 làm ngày kỷ niệm thành lập Đảng; hội nghị thực tế họp từ 6-1 đến 7-2-1930. Ngày 24-2-1930 là lúc Đông Dương Cộng sản Liên đoàn được chấp nhận gia nhập."},{"id":7,"part":1,"ch":1,"q":"Cương lĩnh chính trị đầu tiên của Đảng do Nguyễn Ái Quốc soạn thảo xác định phương hướng chiến lược của cách mạng Việt Nam là gì?","o":["Tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản","Tư sản dân quyền cách mạng và thổ địa cách mạng","Thổ địa cách mạng","Tư sản dân quyền"],"k":0,"why":"Đáp án phải có vế cuối “để đi tới xã hội cộng sản”, tức là nêu cả mục tiêu lâu dài. Ba phương án kia chỉ dừng ở một phần."},{"id":8,"part":1,"ch":1,"q":"Ai là Tổng Bí thư đầu tiên của Đảng Cộng sản Việt Nam?","o":["Trịnh Đình Cửu","Trần Phú","Lê Hồng Phong","Hà Huy Tập"],"k":1,"why":"Trần Phú được bầu tại Hội nghị Trung ương lần thứ nhất (10-1930). Lê Hồng Phong là Tổng Bí thư từ Đại hội I (3-1935), Hà Huy Tập từ giữa năm 1936."},{"id":9,"part":1,"ch":1,"q":"Khi nào phong trào công nhân Việt Nam hoàn toàn trở thành một phong trào tự giác?","o":["Năm 1920 (tổ chức công hội ở Sài Gòn được thành lập)","Năm 1925 (cuộc bãi công Ba Son)","Năm 1929 (sự ra đời ba tổ chức cộng sản)","Năm 1930 (Đảng Cộng sản Việt Nam ra đời)"],"k":3,"why":"Khi có chính đảng của mình, giai cấp công nhân mới đấu tranh hoàn toàn tự giác. Bãi công Ba Son (8-1925) chỉ là mốc bước đầu chuyển từ tự phát sang tự giác."},{"id":10,"part":1,"ch":1,"q":"Luận cương chính trị tháng 10 năm 1930 do ai soạn thảo?","o":["Trần Phú","Nguyễn Ái Quốc","Trịnh Đình Cửu","Nguyễn Đức Cảnh"],"k":0,"why":"Trần Phú soạn Luận cương, Hội nghị Trung ương lần thứ nhất (10-1930) thông qua. Nguyễn Ái Quốc là người soạn Cương lĩnh đầu tiên (đầu năm 1930)."},{"id":11,"part":1,"ch":1,"q":"Vai trò lãnh đạo của Đảng Cộng sản Đông Dương trong Luận cương Chính trị tháng 10 năm 1930 được xác định như thế nào?","o":["Sự lãnh đạo của Đảng là điều kiện cốt yếu cho thắng lợi của cách mạng Việt Nam","Làm cách mạng tư sản dân quyền và thổ địa cách mạng","Đoàn kết rộng rãi các tầng lớp nhân dân chống thực dân, phong kiến","Đánh đuổi thực dân Pháp xâm lược"],"k":0,"why":"Câu hỏi về vai trò của Đảng, nên từ khóa là “điều kiện cốt yếu”. Các phương án còn lại nói về nhiệm vụ hoặc lực lượng cách mạng."},{"id":12,"part":1,"ch":1,"q":"Tháng 6 năm 1932, Chương trình hành động của Đảng Cộng sản Đông Dương được công bố, gồm những nội dung nào?","o":["Đòi các quyền tự do tổ chức, xuất bản, ngôn luận, đi lại. Bỏ những luật hình đặc biệt đối với người bản xứ, trả tự do cho tù chính trị, bỏ ngay chính sách đàn áp, giải tán hội đồng đề hình","Bỏ thuế thân, thuế ngụ cư và các thứ thuế vô lý khác","Bỏ các độc quyền về rượu, muối và thuốc phiện","Tất cả các phương án đều đúng"],"k":3,"why":"Chương trình hành động nêu các yêu cầu trước mắt về tự do dân chủ, thuế khóa và độc quyền. Cả ba ý đều có trong văn kiện."},{"id":13,"part":1,"ch":1,"q":"Ngày 16 tháng 8 năm 1945, Quốc dân Đại hội họp tại Tân Trào quyết định những vấn đề gì?","o":["Tán thành chủ trương Tổng khởi nghĩa của Đảng và Mười chính sách của Việt Minh","Quyết định đặt tên nước là Việt Nam Dân chủ Cộng hòa, xác định quốc kỳ, quốc ca","Thành lập Ủy ban dân tộc giải phóng Việt Nam (Chính phủ lâm thời) do Hồ Chí Minh làm Chủ tịch","Tất cả các phương án đều đúng"],"k":3,"why":"Quốc dân Đại hội Tân Trào quyết định cả ba việc này ngay trước Tổng khởi nghĩa."},{"id":14,"part":1,"ch":1,"q":"Ngày 16 tháng 8 năm 1945, Quốc dân Đại hội họp tại Tân Trào quyết định thành lập Uỷ ban dân tộc giải phóng do ai làm chủ tịch?","o":["Hồ Chí Minh","Phạm Văn Đồng","Võ Nguyên Giáp","Trường Chinh"],"k":0,"why":"Hồ Chí Minh làm Chủ tịch Ủy ban Dân tộc giải phóng. Cuối tháng 8-1945, Ủy ban này được cải tổ thành Chính phủ lâm thời."},{"id":15,"part":1,"ch":1,"q":"Việt Nam Tuyên truyền giải phóng quân được thành lập ngày, tháng, năm nào?","o":["Ngày 19 tháng 12 năm 1944","Ngày 20 tháng 12 năm 1944","Ngày 21 tháng 12 năm 1944","Ngày 22 tháng 12 năm 1944"],"k":3,"why":"Đội thành lập ngày 22-12-1944, ban đầu có 34 đội viên. Ngày này nay là ngày thành lập Quân đội nhân dân Việt Nam."},{"id":16,"part":1,"ch":1,"q":"Tổ chức tiền thân của Đảng Cộng sản Việt Nam là:","o":["Việt Nam Quốc dân đảng","Tân Việt Cách mạng đảng","Hội Việt Nam Cách mạng Thanh niên","Hội Phục Việt"],"k":2,"why":"Nguyễn Ái Quốc lập Hội tại Quảng Châu tháng 6-1925 để chuẩn bị về tổ chức cho việc thành lập Đảng."},{"id":17,"part":1,"ch":1,"q":"Đại hội lần thứ nhất của Đảng (3/1935) họp ở:","o":["Hồng Kông","Quảng Châu","Ma Cao","Bắc Kinh"],"k":2,"why":"Đại hội I họp từ 27 đến 31-3-1935 tại Ma Cao (Trung Quốc) và bầu Lê Hồng Phong làm Tổng Bí thư."},{"id":18,"part":1,"ch":1,"q":"Luận cương chính trị tháng 10-1930 do ai khởi thảo?","o":["Nguyễn Ái Quốc","Trần Phú","Hà Huy Tập","Lê Hồng Phong"],"k":1,"why":"Trùng ý với câu 10: Trần Phú là người khởi thảo Luận cương chính trị tháng 10-1930."},{"id":19,"part":1,"ch":1,"q":"Việc Nguyễn Ái Quốc tham gia sáng lập báo Le Paria (Người cùng khổ) và viết nhiều bài trên các báo khác từ năm 1921 thể hiện sự chuẩn bị nào cho việc thành lập Đảng?","o":["Về tổ chức","Về chính trị","Về tư tưởng","Về lực lượng"],"k":2,"why":"Viết báo để truyền bá lý luận và tố cáo thực dân là chuẩn bị về tư tưởng. Chuẩn bị về tổ chức gắn với Hội Việt Nam Cách mạng Thanh niên (1925), về chính trị gắn với Đường Kách mệnh (1927)."},{"id":20,"part":1,"ch":1,"q":"Sự ra đời của Đảng Cộng sản Việt Nam đã chấm dứt được sự khủng hoảng, bế tắc nào của cách mạng Việt Nam?","o":["Khủng hoảng về tổ chức và cán bộ","Khủng hoảng về lực lượng cơ bản","Khủng hoảng về đường lối cứu nước","Khủng hoảng về tinh thần đoàn kết quốc tế"],"k":2,"why":"Trước 1930, các phong trào yêu nước theo khuynh hướng phong kiến và tư sản đều thất bại vì thiếu đường lối đúng. Cương lĩnh của Đảng giải quyết chỗ bế tắc đó."},{"id":21,"part":1,"ch":2,"q":"Ngày 25 tháng 11 năm 1945, Ban Chấp hành trung ương Đảng ra chỉ thị “Kháng chiến, kiến quốc” xác định ai là kẻ thù chính của cách mạng Việt Nam?","o":["Phát xít Nhật","Quân đội Tưởng Giới Thạch","Thực dân Pháp xâm lược","Thực dân Anh"],"k":2,"why":"Chỉ thị xác định kẻ thù chính là thực dân Pháp xâm lược. Với quân Tưởng, ta chủ trương hòa hoãn, “Hoa – Việt thân thiện”."},{"id":22,"part":1,"ch":2,"q":"Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh viết vào ngày, tháng, năm nào?","o":["Ngày 18 tháng 12 năm 1946","Ngày 19 tháng 12 năm 1946","Ngày 20 tháng 12 năm 1946","Ngày 21 tháng 12 năm 1946"],"k":1,"why":"Câu hỏi về ngày viết: 19-12-1946. Đài Tiếng nói Việt Nam phát Lời kêu gọi sáng 20-12, nên hai ngày này dễ nhầm."},{"id":23,"part":1,"ch":2,"q":"Đường lối kháng chiến (1945-1954) được hoàn chỉnh và thể hiện tập trung trong những văn kiện nào?","o":["Toàn dân kháng chiến của Trung ương Đảng (12/12/1946)","Lời kêu gọi toàn quốc kháng chiến (19/12/1946) của Hồ Chủ Tịch","Kháng chiến nhất định thắng lợi (1947) của đồng chí Trường Chinh","Tất cả các phương án đều đúng"],"k":3,"why":"Đường lối được thể hiện trong cả ba văn kiện. Mẹo nhớ: hai văn kiện tháng 12-1946 và một tác phẩm năm 1947 của Trường Chinh."},{"id":24,"part":1,"ch":2,"q":"Ngày 3-9-1945, Chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của Chủ tịch Hồ Chí Minh đã xác định ngay nhiệm vụ lớn trước mắt, gồm những nhiệm vụ nào?","o":["Diệt giặc đói","Diệt giặc dốt","Diệt giặc ngoại xâm","Tất cả các phương án đều đúng"],"k":3,"why":"Ba thứ “giặc” phải diệt ngay: giặc đói, giặc dốt, giặc ngoại xâm."},{"id":25,"part":1,"ch":2,"q":"Quốc hội khóa I đã họp phiên đầu tiên tại Nhà hát lớn Hà Nội vào ngày 2-3-1946 đã nhất trí bầu Ban Thường trực Quốc hội do ai làm Chủ tịch?","o":["Trường Chinh","Phạm Văn Đồng","Huỳnh Thúc Kháng","Nguyễn Văn Tố"],"k":3,"why":"Nguyễn Văn Tố đứng đầu Ban Thường trực Quốc hội đầu tiên. Huỳnh Thúc Kháng là Bộ trưởng Bộ Nội vụ; Trường Chinh đứng đầu Quốc hội từ năm 1960."},{"id":26,"part":1,"ch":2,"q":"Trong cuộc kháng chiến chống Pháp và can thiệp Mỹ Đảng ta đã chủ trương xây dựng và phát triển lực lượng vũ trang nhằm đáp ứng kịp thời yêu cầu của nhiệm vụ chính trị-quân sự của cuộc kháng chiến, gồm những lực lượng nào?","o":["Bộ đội chủ lực","Bộ đội địa phương","Dân quân du kích","Tất cả các phương án đều đúng"],"k":3,"why":"Lực lượng vũ trang ba thứ quân: bộ đội chủ lực, bộ đội địa phương, dân quân du kích."},{"id":27,"part":1,"ch":2,"q":"Sau khi miền Bắc được giải phóng, tháng 9/1954 Bộ Chính trị đề ra nhiệm vụ chủ yếu trước mắt của miền Bắc là gì?","o":["Hàn gắn vết thương chiến tranh, phục hồi kinh tế quốc dân","Giảm tô, giảm tức và cải cách ruộng đất","Đưa miền Bắc tiến lên chủ nghĩa xã hội","Xây dựng nền văn hóa mới, con người mới"],"k":0,"why":"Từ khóa của câu là “trước mắt”: hàn gắn vết thương chiến tranh, phục hồi kinh tế. Đưa miền Bắc tiến lên chủ nghĩa xã hội là nhiệm vụ của giai đoạn sau."},{"id":28,"part":1,"ch":2,"q":"Nghị quyết Bộ Chính trị, tháng 9-1954, nêu rõ nhiệm vụ cụ thể trước mắt của cách mạng miền Nam là gì?","o":["Đấu tranh đòi thi hành Hiệp định","Chuyển hướng công tác cho phù hợp điều kiện mới","Tập hợp mọi lực lượng dân tộc, dân chủ, hòa bình, thống nhất, độc lập, đấu tranh","Tất cả các phương án đều đúng"],"k":3,"why":"Nghị quyết nêu cả ba nhiệm vụ. Lúc này miền Nam chuyển từ đấu tranh vũ trang sang đấu tranh chính trị, đòi thi hành Hiệp định Giơnevơ."},{"id":29,"part":1,"ch":2,"q":"Từ thắng lợi của phong trào Đồng khởi, ngày 20/12/1960, tại xã Tân Lập (Tây Ninh), Mặt trận Dân tộc giải phóng miền Nam Việt Nam được thành lập, do ai làm chủ tịch?","o":["Nguyễn Thị Bình","Nguyễn Thị Định","Huỳnh Tấn Phát","Nguyễn Hữu Thọ"],"k":3,"why":"Luật sư Nguyễn Hữu Thọ là Chủ tịch Mặt trận. Huỳnh Tấn Phát là Chủ tịch Chính phủ Cách mạng lâm thời (1969), Nguyễn Thị Định gắn với Đồng khởi Bến Tre."},{"id":30,"part":1,"ch":2,"q":"Đại hội đại biểu toàn quốc lần thứ III của Đảng họp tại Thủ đô Hà Nội, vào tháng năm nào?","o":["Tháng 8 năm 1960","Tháng 9 năm 1960","Tháng 10 năm 1960","Tháng 11 năm 1960"],"k":1,"why":"Đại hội III họp từ 5 đến 10-9-1960, bầu Hồ Chí Minh làm Chủ tịch Đảng và Lê Duẩn làm Bí thư thứ nhất."},{"id":31,"part":1,"ch":2,"q":"Trận “Điện Biên Phủ trên không”, đánh bại hoàn toàn cuộc tập kích chiến lược bằng máy bay B52 của Mỹ vào Hà Nội và Hải Phòng, diễn ra thời gian nào?","o":["Từ 18 đến ngày 30 tháng 12 năm 1972","Từ 18 đến ngày 24 tháng 12 năm 1972","Từ 18 đến ngày 26 tháng 12 năm 1972","Từ 18 đến ngày 28 tháng 12 năm 1972"],"k":0,"why":"Trận đánh kéo dài 12 ngày đêm, từ 18 đến 30-12-1972. Thất bại này buộc Mỹ ký Hiệp định Paris."},{"id":32,"part":1,"ch":2,"q":"Cuộc đấu tranh ngoại giao trên bàn Hội nghị Paris với việc ký kết “Hiệp định về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam”, kết thúc vào ngày, tháng, năm nào?","o":["Ngày 27 tháng 1 năm 1973","Ngày 28 tháng 1 năm 1973","Ngày 29 tháng 1 năm 1973","Ngày 30 tháng 1 năm 1973"],"k":0,"why":"Hiệp định Paris ký ngày 27-1-1973, sau gần 5 năm đàm phán kể từ tháng 5-1968."},{"id":33,"part":1,"ch":2,"q":"Cuộc Tổng tiến công và nổi dậy mùa Xuân 1975 bắt đầu bằng chiến dịch nào?","o":["Chiến dịch giải phóng Phước Long","Chiến dịch tiến công giải phóng thành phố Đà Nẵng","Chiến dịch Tây Nguyên","Chiến dịch tiến công giải phóng Huế"],"k":2,"why":"Chiến dịch Tây Nguyên mở màn với trận then chốt Buôn Ma Thuột ngày 10-3-1975. Phước Long (1-1975) diễn ra trước, được xem là đòn trinh sát chiến lược."},{"id":34,"part":1,"ch":2,"q":"Chiến dịch Hồ Chí Minh giải phóng Sài Gòn-Gia Định bắt đầu vào ngày, tháng, năm nào?","o":["Ngày 25 tháng 4 năm 1975","Ngày 26 tháng 4 năm 1975","Ngày 27 tháng 4 năm 1975","Ngày 28 tháng 4 năm 1975"],"k":1,"why":"Chiến dịch Hồ Chí Minh bắt đầu chiều 26-4 và toàn thắng ngày 30-4-1975."},{"id":35,"part":1,"ch":2,"q":"Cuộc tổng tiến công và nổi dậy Xuân năm 1975 đã toàn thắng, kết thúc vào ngày, tháng, năm nào?","o":["Ngày 27 tháng 4 năm 1975","Ngày 28 tháng 4 năm 1975","Ngày 29 tháng 4 năm 1975","Ngày 30 tháng 4 năm 1975"],"k":3,"why":"Trưa 30-4-1975, cờ cách mạng tung bay trên Dinh Độc Lập, miền Nam hoàn toàn giải phóng."},{"id":36,"part":1,"ch":2,"q":"Đại hội đại biểu toàn quốc lần thứ II của Đảng được tổ chức vào thời gian nào?","o":["Tháng 2-1950","Tháng 2-1951","Tháng 12-1951","Tháng 10-1952"],"k":1,"why":"Đại hội II họp từ 11 đến 19-2-1951 ở Tuyên Quang. Đảng ra hoạt động công khai với tên Đảng Lao động Việt Nam."},{"id":37,"part":1,"ch":2,"q":"Thắng lợi nào là bước ngoặt quyết định của cách mạng miền Nam, chuyển cách mạng từ thế giữ gìn lực lượng sang thế tiến công và mở đầu cho các thắng lợi sau này?","o":["Chiến thắng Ấp Bắc","Chiến thắng Bình Giã","Phong trào Đồng Khởi","Chiến dịch Tây Nguyên"],"k":2,"why":"Đồng khởi (1959–1960) chuyển cách mạng từ thế giữ gìn lực lượng sang thế tiến công. Ấp Bắc (1963) và Bình Giã (cuối 1964) đến sau, thuộc giai đoạn chống “Chiến tranh đặc biệt”."},{"id":38,"part":1,"ch":2,"q":"Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968 được phát động vào đêm nào?","o":["Đêm 30 rạng ngày 31-1-1968","Đêm 20 rạng ngày 21-1-1968","Đêm 10 rạng ngày 11-3-1975","Đêm 29 rạng ngày 30-4-1975"],"k":0,"why":"Tết Mậu Thân rơi vào cuối tháng 1-1968. Hai phương án năm 1975 là các mốc của Chiến dịch Tây Nguyên và Chiến dịch Hồ Chí Minh."},{"id":39,"part":1,"ch":2,"q":"Quyết tâm chiến lược của Bộ Chính trị \"giải phóng miền Nam trong năm 1975\" được đề ra chính thức vào thời điểm nào?","o":["Sau chiến thắng Phước Long (1-1975)","Sau chiến thắng Buôn Ma Thuột và toàn bộ Tây Nguyên (18-3-1975)","Sau chiến thắng Huế và Đà Nẵng (25-3-1975)","Ngày 6-4-1975, khi Đại tướng Võ Nguyên Giáp ra mệnh lệnh \"Thần tốc, thần tốc hơn nữa\""],"k":1,"why":"Ngày 18-3-1975, sau thắng lợi ở Tây Nguyên, Bộ Chính trị quyết định giải phóng miền Nam trong năm 1975. Đến 25-3, thời hạn được rút lại thành trước mùa mưa."},{"id":40,"part":1,"ch":2,"q":"Việc Mỹ phải chấp nhận đàm phán với Việt Nam tại Hội nghị Paris (1968) có nguyên nhân trực tiếp từ thất bại chiến lược nào?","o":["Chiến dịch Tây Nguyên","Trận \"Điện Biên Phủ trên không\"","Tổng tiến công và nổi dậy Mậu Thân 1968","Chiến dịch Đường 9 - Khe Sanh"],"k":2,"why":"Mậu Thân 1968 buộc Mỹ xuống thang và ngồi vào đàm phán. “Điện Biên Phủ trên không” (12-1972) thì gắn với việc Mỹ phải ký Hiệp định năm 1973."},{"id":41,"part":1,"ch":3,"q":"Từ ngày 24 tháng 6 đến ngày 3 tháng 7 năm 1976, kỳ họp thứ nhất của Quốc hội nước Việt Nam thống nhất đã họp tại Thủ đô Hà Nội đã quyết định những vấn đề gì?","o":["Đặt tên nước ta là nước Cộng hoà Xã hội chủ nghĩa Việt Nam, Quốc kỳ nền đỏ sao vàng 5 cánh, Thủ đô là Hà Nội, Quốc ca là bài Tiến quân ca, Quốc huy mang dòng chữ Cộng hòa Xã hội chủ nghĩa Việt Nam","Thành phố Sài Gòn đổi tên là Thành phố Hồ Chí Minh","Quốc hội đã bầu Tôn Đức Thắng làm Chủ tịch nước; Nguyễn Lương Bằng, Nguyễn Hữu Thọ làm Phó Chủ tịch nước; Trường Chinh làm Chủ tịch Quốc hội và Phạm Văn Đồng làm Thủ tướng Chính phủ nước Cộng hòa Xã hội chủ nghĩa Việt Nam. Quốc hội đã thành lập Ủy ban dự thảo Hiến pháp mới","Tất cả các phương án đều đúng"],"k":3,"why":"Kỳ họp này hoàn thành thống nhất đất nước về mặt nhà nước, quyết định cả tên nước, tên Thành phố Hồ Chí Minh và nhân sự cấp cao."},{"id":42,"part":1,"ch":3,"q":"Đại hội lần thứ mấy của Đảng là đại hội toàn thắng của sự nghiệp giải phóng dân tộc, thống nhất Tổ quốc, khẳng định và xác định đường lối đưa cả nước tiến lên chủ nghĩa xã hội?","o":["Đại hội lần thứ IV","Đại hội lần thứ V","Đại hội lần thứ VI","Đại hội lần thứ VII"],"k":0,"why":"Đại hội IV (12-1976) là đại hội đầu tiên sau ngày đất nước thống nhất."},{"id":43,"part":1,"ch":3,"q":"Đại hội lần thứ mấy của Đảng xác định cách mạng Việt Nam có hai nhiệm vụ chiến lược là: xây dựng thành công chủ nghĩa xã hội và bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa. Hai nhiệm vụ chiến lược có quan hệ mật thiết với nhau?","o":["Đại hội lần thứ IV","Đại hội lần thứ V","Đại hội lần thứ VI","Đại hội lần thứ VII"],"k":1,"why":"Đại hội V (3-1982) nêu hai nhiệm vụ chiến lược: xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc."},{"id":44,"part":1,"ch":3,"q":"Đại hội nào xác định quan điểm mới nổi bật cho phép đảng viên làm kinh tế tư nhân, kể cả tư bản tư nhân nhưng yêu cầu phải tuân thủ Điều lệ Đảng, nghị quyết của Đảng và quy định của pháp luật Nhà nước đồng thời nêu cao tính tiền phong gương mẫu của người đảng viên?","o":["Đại hội lần thứ IX","Đại hội lần thứ X","Đại hội lần thứ XI","Đại hội lần thứ XII"],"k":1,"why":"Đây là điểm mới của Đại hội X (4-2006)."},{"id":45,"part":1,"ch":3,"q":"Vấn đề trọng tâm trong xây dựng văn hóa được Hội nghị Trung ương 9 (khóa XI) xác định là gì?","o":["Xây dựng lối sống \"Mỗi người vì mọi người, mọi người vì mỗi người\"; hình thành lối sống có ý thức tự trọng, tự chủ, sống và làm việc theo Hiến pháp và pháp luật","Xây dựng nền văn hoá Việt Nam tiên tiến, đậm đà bản sắc dân tộc, thống nhất trong đa dạng của cộng đồng các dân tộc Việt Nam","Chăm lo xây dựng con người có nhân cách, lối sống tốt đẹp, với các đặc tính cơ bản: yêu nước, nhân ái, nghĩa tình, trung thực, đoàn kết, cần cù, sáng tạo","Giáo dục nghệ thuật, nâng cao năng lực cảm thụ thẩm mỹ cho nhân dân, đặc biệt là thanh, thiếu niên"],"k":2,"why":"Nghị quyết Trung ương 9 khóa XI (2014) đặt trọng tâm vào xây dựng con người. Từ khóa: “nhân cách, lối sống tốt đẹp” với bảy đặc tính, từ yêu nước đến sáng tạo."},{"id":46,"part":1,"ch":3,"q":"Thế nào là văn hóa tiên tiến theo tinh thần Nghị quyết Hội nghị Trung ương IX (khóa XI)?","o":["Văn hóa tiên tiến là yêu nước và tiến bộ với nội dung cốt lõi là lý tưởng độc lập dân tộc và chủ nghĩa xã hội theo chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, nhằm mục tiêu tất cả vì con người","Là những giá trị văn hoá truyền thống bền vững của cộng đồng các dân tộc Việt Nam được vun đắp qua lịch sử hàng ngàn năm đấu tranh dựng nước và giữ nước","Đó là lòng nhân ái, khoan dung trọng tình nghĩa, đạo lý","Là đức tính cần cù, sáng tạo trong lao động"],"k":0,"why":"“Tiên tiến” gắn với yêu nước, tiến bộ và lý tưởng độc lập dân tộc, chủ nghĩa xã hội. Ba phương án còn lại mô tả “bản sắc dân tộc”."},{"id":47,"part":1,"ch":3,"q":"Vai trò của đội ngũ trí thức trong xây dựng và phát triển văn hóa hiện nay, được Hội nghị Trung ương 9 (khóa XI) xác định là gì?","o":["Cùng với giai cấp công nhân, nông dân, trí thức có vai trò quan trọng là nền tảng của sự nghiệp xây dựng và phát triển văn hóa dưới sự lãnh đạo của Đảng, quản lý của Nhà nước","Tham gia sự nghiệp xây dựng và phát triển nền văn hoá nước nhà","Đi đầu trong xây dựng và phát triển văn hóa, con người Việt Nam","Góp phần giáo dục, rèn luyện con người về nhân cách, lối sống"],"k":0,"why":"Từ khóa là “nền tảng”: công nhân, nông dân và trí thức cùng là nền tảng của sự nghiệp xây dựng và phát triển văn hóa."},{"id":48,"part":1,"ch":3,"q":"Nguyên tắc cơ bản trong thực hiện chính sách đối ngoại của Đảng ta được Hội nghị Trung ương 8 (khóa XI) xác định là gì?","o":["Nắm vững hai mặt hợp tác và đấu tranh trong quan hệ quốc tế","Tôn trọng độc lập chủ quyền không can thiệp vào công việc nội bộ của nhau","Thúc đẩy hợp tác, cân bằng lợi ích","Chủ động và tích cực hội nhập quốc tế; là bạn, là đối tác tin cậy và thành viên có trách nhiệm của cộng đồng quốc tế"],"k":0,"why":"Câu hỏi về nguyên tắc khi thực hiện chính sách: vừa hợp tác, vừa đấu tranh. “Là bạn, là đối tác tin cậy” là phương châm hội nhập, không phải nguyên tắc này."},{"id":49,"part":1,"ch":3,"q":"Trong chiến lược phát triển kinh tế-xã hội 2011-2020, Đại hội XI nhấn mạnh ba đột phá chiến lược, gồm những chiến lược nào?","o":["Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa, trọng tâm là tạo lập môi trường cạnh tranh bình đẳng và cải cách hành chính","Phát triển nhanh nguồn nhân lực, nhất là nguồn nhân lực chất lượng cao, tập trung vào việc đổi mới căn bản và toàn diện nền giáo dục quốc dân; gắn kết chặt chẽ phát triển nguồn nhân lực với phát triển và ứng dụng khoa học, công nghệ","Xây dựng hệ thống kết cấu hạ tầng đồng bộ, với một số công trình hiện đại, tập trung vào hệ thống giao thông và hạ tầng đô thị lớn","Tất cả các phương án đều đúng"],"k":3,"why":"Ba đột phá chiến lược: thể chế, nguồn nhân lực, kết cấu hạ tầng."},{"id":50,"part":1,"ch":3,"q":"Theo quan điểm Đại hội XII của Đảng, để tiếp tục đẩy mạnh thực hiện mô hình công nghiệp hóa, hiện đại hóa trong điều kiện phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập quốc tế gắn với phát triển kinh tế tri thức, Đảng ta xác định cần lấy những yếu tố nào làm động lực chủ yếu?","o":["Nguồn nhân lực chất lượng cao","Khoa học và công nghệ","Khoa học, công nghệ, tri thức và nguồn nhân lực chất lượng cao","Nguồn lực về tài chính"],"k":2,"why":"Phương án đúng gộp đủ khoa học, công nghệ, tri thức và nguồn nhân lực chất lượng cao. Trùng ý với câu 88."},{"id":51,"part":1,"ch":3,"q":"Mục đích nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta do Đại hội XII của Đảng xác định?","o":["Phát triển nền kinh tế với nhiều hình thức sở hữu, nhiều thành phần kinh tế nhằm giải phóng mọi tiềm năng trong mọi thành phần kinh tế","Nhằm thực hiện \"dân giàu, nước mạnh, dân chủ, công bằng, văn minh\"; giải phóng mạnh mẽ lực lượng sản xuất, không ngừng nâng cao đời sống nhân dân","Phát huy vai trò làm chủ xã hội của nhân dân, bảo đảm vai trò quản lý, điều tiết nền kinh tế của Nhà nước pháp quyền xã hội chủ nghĩa dưới sự lãnh đạo của Đảng","Phát huy vai trò làm chủ xã hội của nhân dân"],"k":1,"why":"Câu hỏi về mục đích nên chọn phương án mở đầu bằng “Nhằm thực hiện dân giàu, nước mạnh…”. Các phương án khác nói về hình thức sở hữu hoặc quyền làm chủ."},{"id":52,"part":1,"ch":3,"q":"Vai trò của thành phần kinh tế tư nhân trong nền kinh tế thị trường ở nước ta hiện nay do Hội nghị Trung ương 5 (khóa XII) xác định là gì?","o":["Là một động lực quan trọng của nền kinh tế","Điều tiết nền kinh tế, tạo môi trường và điều kiện thúc đẩy các thành phần kinh tế cùng phát triển","Giữ vai trò chủ đạo, là lực lượng vật chất quan trọng để Nhà nước định hướng và điều tiết nền kinh tế","Là lực lượng vật chất quan trọng để Nhà nước định hướng và điều tiết nền kinh tế, tạo môi trường và điều kiện thúc đẩy các thành phần kinh tế cùng phát triển"],"k":0,"why":"Trung ương 5 khóa XII (2017) gọi kinh tế tư nhân là “một động lực quan trọng”; giữ vai trò chủ đạo là kinh tế nhà nước. Nghị quyết 68-NQ/TW (5-2025) đã nâng thành “một động lực quan trọng nhất”, nhưng câu này hỏi theo khóa XII."},{"id":53,"part":1,"ch":3,"q":"Chủ trương: \"Bảo đảm lợi ích tối cao của quốc gia - dân tộc, trên cơ sở các nguyên tắc cơ bản của luật pháp quốc tế, bình đẳng và cùng có lợi, thực hiện nhất quán đường lối đối ngoại độc lập, tự chủ, hoà bình, hợp tác và phát triển; đa dạng hoá, đa phương hoá trong quan hệ đối ngoại; chủ động và tích cực hội nhập quốc tế; là bạn, là đối tác tin cậy và thành viên có trách nhiệm của cộng đồng quốc tế\" được Đại hội nào xác định?","o":["Đại hội XII","Đại hội XI","Đại hội X","Đại hội IX"],"k":0,"why":"Dấu hiệu nhận ra Đại hội XII (2016): “lợi ích tối cao của quốc gia – dân tộc, trên cơ sở các nguyên tắc cơ bản của luật pháp quốc tế”."},{"id":54,"part":1,"ch":3,"q":"Cấu trúc hệ thống chính trị ở Việt Nam hiện nay bao gồm những bộ phận nào?","o":["Đảng Cộng sản Việt Nam","Nhà nước","Mặt trận Tổ quốc Việt Nam và các đoàn thể chính trị xã hội","Tất cả đều đúng"],"k":3,"why":"Hệ thống chính trị gồm Đảng, Nhà nước, Mặt trận Tổ quốc và các đoàn thể chính trị – xã hội."},{"id":55,"part":1,"ch":3,"q":"Đại hội XII của Đảng chủ trương triển khai mạnh mẽ định hướng chiến lược chủ động và tích cực hội nhập quốc tế hiện nay lấy hội nhập lĩnh vực nào là trọng tâm?","o":["Chính trị","Kinh tế","Văn hóa, xã hội","Quốc phòng, an ninh"],"k":1,"why":"Hội nhập kinh tế là trọng tâm, các lĩnh vực khác phải tạo thuận lợi cho hội nhập kinh tế. Trùng ý với câu 89."},{"id":56,"part":1,"ch":3,"q":"Hội nghị nào của Ban Chấp hành Trung ương Đảng khóa III (8-1975) đã chủ trương hoàn thành thống nhất nước nhà, đưa cả nước tiến lên chủ nghĩa xã hội?","o":["Hội nghị lần thứ 23","Hội nghị lần thứ 24","Hội nghị lần thứ 25","Hội nghị lần thứ 26"],"k":1,"why":"Hội nghị Trung ương 24 khóa III họp tháng 8-1975, mở đường cho Tổng tuyển cử cả nước tháng 4-1976."},{"id":57,"part":1,"ch":3,"q":"Đảng Lao động Việt Nam đã quyết định đổi tên thành Đảng Cộng sản Việt Nam vào thời gian nào?","o":["Tháng 2 năm 1951","Tháng 9 năm 1960","Tháng 12 năm 1976","Tháng 3 năm 1982"],"k":2,"why":"Tên Đảng Cộng sản Việt Nam được quyết định tại Đại hội IV (12-1976). Tháng 2-1951 là lúc Đảng lấy tên Đảng Lao động Việt Nam."},{"id":58,"part":1,"ch":3,"q":"Công cuộc đổi mới do Đảng Cộng sản Việt Nam khởi xướng bắt đầu từ Đại hội nào?","o":["Đại hội IV (1975)","Đại hội V (1980)","Đại hội VI (1986)","Đại hội VII (1991)"],"k":2,"why":"Đại hội VI họp từ 15 đến 18-12-1986. Bộ đề ghi sai năm ở hai phương án nhiễu: Đại hội IV họp năm 1976, Đại hội V họp năm 1982."},{"id":59,"part":1,"ch":3,"q":"Cương lĩnh xây dựng đất nước trong thời kỳ quá độ đi lên Chủ nghĩa xã hội (bổ sung, phát triển năm 2011) được thông qua tại Đại hội đại biểu toàn quốc lần thứ mấy của Đảng?","o":["Đại hội VI","Đại hội IX","Đại hội XI","Đại hội XII"],"k":2,"why":"Đại hội XI (1-2011) thông qua bản bổ sung, phát triển. Cương lĩnh gốc năm 1991 là của Đại hội VII."},{"id":60,"part":1,"ch":3,"q":"Mục tiêu của sự nghiệp cách mạng to lớn của toàn Đảng, toàn dân trong công cuộc đổi mới là gì?","o":["Xây dựng nền kinh tế thị trường định hướng xã hội chủ nghĩa","Dân giàu, nước mạnh, dân chủ, công bằng, văn minh","Tăng trưởng kinh tế nhanh và bền vững","Hội nhập quốc tế toàn diện"],"k":1,"why":"Đây là mục tiêu. Ba phương án còn lại là con đường hoặc điều kiện để đạt mục tiêu."},{"id":61,"part":2,"ch":1,"q":"Đối tượng nghiên cứu của khoa học Lịch sử Đảng Cộng sản Việt Nam.","a":"Là sự ra đời, phát triển và hoạt động lãnh đạo của Đảng qua các thời kỳ lịch sử."},{"id":62,"part":2,"ch":1,"q":"Thời gian, địa điểm, thành phần dự Hội nghị thành lập Đảng Cộng sản Việt Nam.","a":"Thời gian Hội nghị từ ngày 6-1 đến ngày 7-2-1930, tại Cửu Long (Hồng Kông). Thành phần: gồm 2 đại biểu của Đông Dương Cộng sản Đảng (Trịnh Đình Cửu và Nguyễn Đức Cảnh), 2 đại biểu của An Nam Cộng sản Đảng (Châu Văn Liêm và Nguyễn Thiệu), dưới sự chủ trì của lãnh tụ Nguyễn Ái Quốc-đại biểu của Quốc tế Cộng sản.","why":"Ngày 24-2-1930, Đông Dương Cộng sản Liên đoàn được chấp nhận gia nhập Đảng, hoàn tất việc hợp nhất ba tổ chức."},{"id":63,"part":2,"ch":1,"q":"Cương lĩnh chính trị đầu tiên, xác định nhiệm vụ chủ yếu trước mắt của cách mạng Việt Nam là gì?","a":"Đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam được hoàn toàn độc lập.","why":"Mẹo nhớ: “đánh đổ đế quốc Pháp” đứng trước “phong kiến”, tức là đặt giải phóng dân tộc lên hàng đầu."},{"id":64,"part":2,"ch":1,"q":"Cương lĩnh chính trị đầu tiên, xác định lực lượng cách mạng gồm giai cấp cơ bản nào, giai cấp nào lãnh đạo?","a":"Công nhân, nông dân là lực lượng cơ bản, trong đó giai cấp công nhân lãnh đạo; đồng thời chủ trương đoàn kết tất cả các giai cấp, các lực lượng tiến bộ, yêu nước để tập trung chống đế quốc và tay sai."},{"id":65,"part":2,"ch":1,"q":"Quy luật ra đời của Đảng Cộng sản Việt Nam là gì?","a":"Là sự kết hợp 3 yếu tố: Chủ nghĩa Mác-Lênin, phong trào công nhân và phong trào yêu nước.","why":"Quy luật chung Lênin nêu chỉ có hai yếu tố đầu. Điểm riêng của Việt Nam là có thêm phong trào yêu nước."},{"id":66,"part":2,"ch":1,"q":"Luận cương Chính trị tháng 10 năm 1930 xác định vai trò lãnh đạo của Đảng như thế nào?","a":"Sự lãnh đạo của Đảng là điều kiện cốt yếu cho thắng lợi của cách mạng."},{"id":67,"part":2,"ch":1,"q":"Trong nội dung chuyển hướng chỉ đạo chiến lược của Đảng (1939-1945) xác định nhiệm vụ trung tâm của Đảng là gì?","a":"Xúc tiến chuẩn bị khởi nghĩa vũ trang."},{"id":68,"part":2,"ch":1,"q":"Ý nghĩa của chủ trương chuyển hướng chiến lược của Đảng ta giai đoạn 1939-1945?","a":"Là ngọn cờ dẫn đường cho nhân dân ta tiến lên giành thắng lợi trong sự nghiệp đánh Pháp, đuổi Nhật, giành độc lập cho dân tộc và tự do cho nhân dân."},{"id":69,"part":2,"ch":1,"q":"Năm 1943, Đề cương văn hóa Việt Nam của đồng chí Trường Chinh khởi thảo đề ra những nguyên tắc nào?","a":"Dân tộc hóa, Khoa học hóa, Đại chúng hóa","why":"Ba chữ “hóa”: dân tộc hóa, khoa học hóa, đại chúng hóa."},{"id":70,"part":2,"ch":1,"q":"Ý nghĩa Tuyên ngôn Độc lập ngày 2-9-1945 do Hồ Chí Minh đọc tại quảng trường Ba Đình, Hà Nội?","a":"Tuyên bố trước quốc dân và thế giới sự ra đời của nước Việt Nam Dân chủ Cộng hòa; khẳng định quyền độc lập, tự do của dân tộc Việt Nam và ý chí bảo vệ nền độc lập ấy."},{"id":71,"part":2,"ch":2,"q":"Ngày 3-9-1945, trong phiên họp đầu tiên của Hội đồng Chính phủ, Chủ tịch Hồ Chí Minh đề nghị những nhiệm vụ văn hóa nào?","a":"Chống nạn mù chữ và giáo dục lại tinh thần nhân dân."},{"id":72,"part":2,"ch":2,"q":"Chỉ thị \"Kháng chiến, kiến quốc\" (25-11-1945) xác định bốn nhiệm vụ chủ yếu, cấp bách là gì?","a":"Củng cố chính quyền cách mạng; chống thực dân Pháp xâm lược; bài trừ nội phản; cải thiện đời sống nhân dân."},{"id":73,"part":2,"ch":2,"q":"Thời gian, địa điểm tổ chức Đại hội đại biểu toàn quốc lần thứ II của Đảng?","a":"Đại hội đại biểu toàn quốc lần thứ II của Đảng họp từ ngày 11 đến ngày 19-2-1951, tại xã Vinh Quang (nay là Kim Bình), huyện Chiêm Hóa, tỉnh Tuyên Quang."},{"id":74,"part":2,"ch":2,"q":"Thế nào là kháng chiến toàn dân?","a":"Kháng chiến toàn dân là đem toàn bộ sức dân, tài dân, lực dân; động viên toàn dân tích cực tham gia kháng chiến."},{"id":75,"part":2,"ch":2,"q":"Hội nghị Geneve (Giơnevơ, Thụy Sỹ) 1954 kết thúc thắng lợi có ý nghĩa gì đối với cách mạng Việt Nam?","a":"Mở ra một trang sử mới cho dân tộc Việt Nam và mở đường cho cuộc đấu tranh giành độc lập, thống nhất hoàn toàn cho nhân dân ba nước Đông Dương sau này."},{"id":76,"part":2,"ch":2,"q":"Sáng ngày 8-5-1954, Hội nghị Giơnevơ bàn về vấn đề Đông Dương được đưa lên bàn nghị sự, dự Hội nghị phái đoàn Việt Nam do ai làm trưởng đoàn?","a":"Phạm Văn Đồng"},{"id":77,"part":2,"ch":2,"q":"Đường lối kháng chiến chống thực dân Pháp của Đảng được xác định với những đặc điểm nào?","a":"Toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính.","why":"Bốn vế ngắn: toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính."},{"id":78,"part":2,"ch":2,"q":"Tháng 9-1960, tại Đại hội đại biểu toàn quốc lần thứ III của Đảng, đã đưa ra triển vọng của cuộc kháng chiến chống Mỹ cứu nước như thế nào?","a":"Thắng lợi cuối cùng nhất định thuộc về nhân dân ta, Nam Bắc nhất định sum họp một nhà."},{"id":79,"part":2,"ch":2,"q":"Ngày 15-2-1961, lực lượng vũ trang cách mạng ở miền Nam được thống nhất với tên gọi là gì?","a":"Quân giải phóng miền Nam Việt Nam."},{"id":80,"part":2,"ch":2,"q":"Cuộc tổng tiến công và nổi dậy mùa Xuân năm 1975 diễn ra trong thời gian nào?","a":"Cuộc tổng tiến công và nổi dậy đã diễn ra trong 55 ngày đêm từ ngày 10-3 đến ngày 30-4-1975","why":"Đếm theo lịch, từ 10-3 đến 30-4-1975 là 52 ngày. Bộ đề ghi “55 ngày đêm”, khi làm bài hãy ghi theo đáp án này."},{"id":81,"part":2,"ch":3,"q":"Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta hiện nay nhằm mục tiêu gì?","a":"\"Dân giàu, nước mạnh, dân chủ, công bằng, văn minh\"."},{"id":82,"part":2,"ch":3,"q":"Theo quan điểm của Đảng ta trong công nghiệp hóa, hiện đại hóa hiện nay để tăng trưởng kinh tế cần những yếu tố chủ yếu nào? Yếu tố nào là giữ vai trò quyết định?","a":"Để tăng trưởng kinh tế cần năm yếu tố chủ yếu là: vốn; khoa học và công nghệ; con người; cơ cấu kinh tế; thể chế chính trị và quản lý nhà nước. Trong đó con người là yếu tố quyết định.","why":"Năm yếu tố: vốn; khoa học và công nghệ; con người; cơ cấu kinh tế; thể chế chính trị và quản lý nhà nước."},{"id":83,"part":2,"ch":3,"q":"Nghị quyết Hội nghị Trung ương 8 (khóa XI) về chiến lược bảo vệ Tổ quốc trong thời kỳ mới xác định đối tác trong chính sách đối ngoại của Đảng ta hiện nay là gì?","a":"Những ai tôn trọng độc lập, chủ quyền, thiết lập và mở rộng quan hệ hữu nghị, hợp tác, bình đẳng, cùng có lợi với Việt Nam là đối tác."},{"id":84,"part":2,"ch":3,"q":"Mục tiêu tổng quát của công cuộc đổi mới đất nước là gì?","a":"Xây dựng thành công chủ nghĩa xã hội và bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa."},{"id":85,"part":2,"ch":3,"q":"Đại hội VII (1991) đã thông qua văn kiện quan trọng nào?","a":"Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (năm 1991)."},{"id":86,"part":2,"ch":3,"q":"Cương lĩnh năm 2011 do Đại hội lần thứ XI của Đảng thông qua, có bổ sung mới đặc trưng nào về xã hội xã hội chủ nghĩa mà nhân dân ta xây dựng?","a":"Bổ sung hai đặc trưng bao trùm, tổng quát: “Dân giàu, nước mạnh, dân chủ, công bằng, văn minh” và “Có Nhà nước pháp quyền xã hội chủ nghĩa của nhân dân, do nhân dân, vì nhân dân do Đảng Cộng sản lãnh đạo\"."},{"id":87,"part":2,"ch":3,"q":"Đại hội XII của Đảng xác định trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta hiện nay có những thành phần kinh tế nào?","a":"Kinh tế nhà nước; kinh tế tập thể; kinh tế tư nhân và kinh tế có vốn đầu tư nước ngoài."},{"id":88,"part":2,"ch":3,"q":"Theo quan điểm Đại hội XII của Đảng, để tiếp tục đẩy mạnh thực hiện mô hình công nghiệp hóa, hiện đại hóa gắn với phát triển kinh tế tri thức và hội nhập quốc tế, cần lấy những yếu tố nào làm động lực chủ yếu?","a":"Khoa học, công nghệ, tri thức và nguồn nhân lực chất lượng cao."},{"id":89,"part":2,"ch":3,"q":"Đại hội XII xác định mối quan hệ giữa hội nhập kinh tế quốc tế và hội nhập trên các lĩnh vực khác như thế nào?","a":"Hội nhập kinh tế là trọng tâm, hội nhập trong các lĩnh vực khác phải tạo thuận lợi cho hội nhập kinh tế."},{"id":90,"part":2,"ch":3,"q":"Từ năm 1930 đến nay, Đảng Cộng sản Việt Nam đã lãnh đạo nhân dân ta giành được những thắng lợi vĩ đại nào?","a":"Thắng lợi của cuộc Cách mạng Tháng Tám năm 1945, thành lập Nhà nước Việt Nam Dân chủ Cộng hòa;\nThắng lợi của các kháng chiến giải phóng dân tộc và bảo vệ Tổ quốc, tiêu biểu là kháng chiến chống thực dân Pháp và đế quốc Mỹ xâm lược.\nThắng lợi của sự nghiệp đổi mới và từng bước đưa đất nước quá độ lên chủ nghĩa xã hội."},{"id":91,"part":3,"ch":0,"q":"Trình bày ý nghĩa lịch sử của Cách mạng Tháng Tám năm 1945. Từ đó, liên hệ trách nhiệm của bản thân trong việc phát huy tinh thần yêu nước, giữ gìn thành quả cách mạng và bảo vệ chủ quyền quốc gia trong giai đoạn hiện nay.","s":[{"h":"1. Ý nghĩa lịch sử của Cách mạng Tháng Tám năm 1945","p":[{"t":"Đập tan ách thống trị của thực dân, phát xít và chế độ phong kiến, lập nên nước Việt Nam Dân chủ Cộng hòa – nhà nước kiểu mới, dân chủ của nhân dân, nhà nước dân chủ nhân dân đầu tiên ở Đông Nam Á.","u":[]},{"t":"Đưa nước ta bước vào kỷ nguyên mới: kỷ nguyên độc lập, tự do, giải phóng dân tộc gắn liền với giải phóng xã hội; nhân dân ta từ thân phận nô lệ trở thành người làm chủ vận mệnh, làm chủ đất nước.","u":[]},{"t":"Đánh dấu sự sụp đổ của một bộ phận quan trọng trong hệ thống thuộc địa của chủ nghĩa thực dân cũ, đồng thời là thắng lợi có ý nghĩa to lớn của phong trào giải phóng dân tộc ở một nước thuộc địa.","u":[]},{"t":"Góp phần làm phong phú thêm kho tàng lý luận của chủ nghĩa Mác – Lênin về cách mạng giải phóng dân tộc.","u":[]}]},{"h":"2. Liên hệ trách nhiệm của bản thân","p":[{"t":"Bồi dưỡng lòng yêu nước, niềm tự hào và ý thức trách nhiệm đối với dân tộc.","u":[]},{"t":"Chủ động học tập, rèn luyện, nâng cao năng lực, góp phần xây dựng và phát triển đất nước.","u":[]},{"t":"Có ý thức giữ gìn thành quả cách mạng, chấp hành pháp luật, bảo vệ độc lập, chủ quyền và lợi ích quốc gia – dân tộc.","u":[]}]}]},{"id":92,"part":3,"ch":0,"q":"Phân tích vai trò lãnh đạo của Đảng Cộng sản Việt Nam trong cuộc kháng chiến chống Mỹ, cứu nước (1954-1975). Liên hệ trách nhiệm của sinh viên trong việc giữ gìn và phát huy truyền thống yêu nước của dân tộc hiện nay.","s":[{"h":"1. Vai trò lãnh đạo của Đảng trong cuộc kháng chiến chống Mỹ, cứu nước","p":[{"t":"Đề ra đường lối cách mạng đúng đắn:","u":["Xác định hai nhiệm vụ chiến lược: tiến hành cách mạng xã hội chủ nghĩa ở miền Bắc và cách mạng dân tộc dân chủ nhân dân ở miền Nam.","Xác định mục tiêu giải phóng miền Nam, thống nhất đất nước."]},{"t":"Lãnh đạo xây dựng và phát huy sức mạnh đại đoàn kết toàn dân tộc:","u":["Tập hợp, phát huy sức mạnh của các lực lượng yêu nước.","Kết hợp sức mạnh của hậu phương miền Bắc với tiền tuyến miền Nam."]},{"t":"Lãnh đạo kết hợp các hình thức đấu tranh:","u":["Kết hợp đấu tranh chính trị, quân sự và ngoại giao.","Đánh bại các chiến lược chiến tranh của Mỹ."]},{"t":"Kết hợp sức mạnh dân tộc với sức mạnh thời đại: Tranh thủ sự ủng hộ của các nước xã hội chủ nghĩa và lực lượng tiến bộ trên thế giới.","u":[]},{"t":"Vai trò quyết định của sự lãnh đạo của Đảng:","u":["Sự lãnh đạo của Đảng là nhân tố hàng đầu quyết định thắng lợi của cuộc kháng chiến.","Đỉnh cao là Đại thắng mùa Xuân năm 1975, giải phóng hoàn toàn miền Nam, thống nhất đất nước."]}]},{"h":"2. Liên hệ trách nhiệm của sinh viên hiện nay","p":[{"t":"Nhận thức, giữ gìn và phát huy truyền thống yêu nước, lòng tự hào dân tộc.","u":[]},{"t":"Ra sức học tập, rèn luyện, nâng cao năng lực và trách nhiệm công dân.","u":[]},{"t":"Có ý thức bảo vệ chủ quyền quốc gia, chấp hành pháp luật và góp phần xây dựng đất nước.","u":[]}]}]},{"id":93,"part":3,"ch":0,"q":"Trình bày những nội dung cơ bản trong đường lối đối ngoại và hội nhập quốc tế của Đảng Cộng sản Việt Nam thời kỳ đổi mới. Liên hệ trách nhiệm của sinh viên trong chủ động hội nhập quốc tế, giữ gìn bản sắc văn hóa dân tộc và bảo vệ lợi ích quốc gia – dân tộc hiện nay.","s":[{"h":"1. Nội dung cơ bản trong đường lối đối ngoại và hội nhập quốc tế từ Đại hội VI đến Đại hội XIV","p":[{"t":"Kiên định đường lối đối ngoại độc lập, tự chủ, hòa bình, hữu nghị, hợp tác và phát triển; bảo đảm cao nhất lợi ích quốc gia – dân tộc.","u":[]},{"t":"Đa phương hóa, đa dạng hóa quan hệ đối ngoại; chủ động xây dựng quan hệ hợp tác với các nước và các tổ chức quốc tế, tạo môi trường hòa bình, ổn định cho phát triển đất nước.","u":[]},{"t":"Chủ động, tích cực hội nhập quốc tế toàn diện, sâu rộng, trên các lĩnh vực kinh tế, chính trị, văn hóa, xã hội, quốc phòng, an ninh và đối ngoại; trong đó hội nhập kinh tế quốc tế là trọng tâm.","u":[]},{"t":"Kết hợp sức mạnh dân tộc với sức mạnh thời đại, tranh thủ các nguồn lực bên ngoài, nâng cao hiệu quả hợp tác và hội nhập quốc tế.","u":[]},{"t":"Nâng cao vị thế, uy tín quốc tế của Việt Nam, đồng thời giữ vững độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ và bảo vệ Tổ quốc.","u":[]}]},{"h":"2. Liên hệ trách nhiệm của sinh viên","p":[{"t":"Chủ động học tập, nâng cao trình độ chuyên môn, ngoại ngữ, kỹ năng số và năng lực hội nhập quốc tế.","u":[]},{"t":"Chủ động tiếp thu tinh hoa văn hóa nhân loại, đồng thời giữ gìn, phát huy bản sắc văn hóa dân tộc.","u":[]},{"t":"Có ý thức bảo vệ lợi ích quốc gia – dân tộc; chấp hành pháp luật, ứng xử có trách nhiệm trên môi trường số và trong quan hệ quốc tế.","u":[]},{"t":"Tích cực tham gia các hoạt động giao lưu, hợp tác quốc tế; góp phần quảng bá hình ảnh, văn hóa và con người Việt Nam.","u":[]}]}]},{"id":94,"part":3,"ch":0,"q":"Phân tích những nội dung cơ bản của đường lối đổi mới toàn diện đất nước được Đảng Cộng sản Việt Nam đề ra tại Đại hội VI (1986). Nêu những bài học kinh nghiệm của Đảng đối với công cuộc phát triển đất nước hiện nay.","s":[{"h":"1. Nội dung đường lối đổi mới toàn diện","p":[{"t":"Đổi mới tư duy lý luận: Nhận thức rõ hơn về chủ nghĩa xã hội và thời kỳ quá độ lên chủ nghĩa xã hội, xác định những đặc trưng và quy luật khách quan của thời kỳ quá độ.","u":[]},{"t":"Đổi mới quan điểm, chính sách kinh tế: Thừa nhận nền kinh tế nhiều thành phần; đổi mới cơ cấu kinh tế, tập trung thực hiện ba chương trình kinh tế lớn: lương thực – thực phẩm, hàng tiêu dùng và hàng xuất khẩu; từng bước xóa bỏ cơ chế quản lý tập trung quan liêu, bao cấp.","u":[]},{"t":"Đổi mới chính sách đối ngoại và kinh tế đối ngoại: Mở rộng quan hệ kinh tế đối ngoại, khuyến khích đầu tư nước ngoài và tạo điều kiện thuận lợi cho người nước ngoài, người Việt Nam ở nước ngoài hợp tác, kinh doanh tại Việt Nam.","u":[]},{"t":"Đổi mới vai trò quản lý, điều hành của Nhà nước: Kiện toàn bộ máy nhà nước; phân biệt chức năng quản lý nhà nước về kinh tế với chức năng sản xuất, kinh doanh; kết hợp quản lý theo ngành với quản lý theo địa phương và vùng lãnh thổ.","u":[]},{"t":"Đổi mới nội dung và phương thức lãnh đạo của Đảng: Nâng cao năng lực lãnh đạo, sức chiến đấu và năng lực tổ chức thực tiễn của Đảng; tăng cường đoàn kết, thống nhất và đấu tranh chống tiêu cực.","u":[]}]},{"h":"2. Bài học kinh nghiệm đối với công cuộc phát triển đất nước hiện nay","p":[{"t":"Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội, đồng thời vận dụng sáng tạo chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh.","u":[]},{"t":"Xuất phát từ thực tiễn, tôn trọng và hành động theo quy luật khách quan; thường xuyên đổi mới tư duy và phương thức lãnh đạo.","u":[]},{"t":"Lấy dân làm gốc, phát huy quyền làm chủ và sức mạnh đại đoàn kết toàn dân tộc.","u":[]},{"t":"Kết hợp sức mạnh dân tộc với sức mạnh thời đại; chủ động, tích cực hội nhập quốc tế.","u":[]},{"t":"Xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh; giữ vững ổn định chính trị và phát huy dân chủ.","u":[]}]}]},{"id":95,"part":3,"ch":0,"q":"Trình bày những thành tựu cơ bản của công cuộc đổi mới đất nước (1986–2021). Liên hệ trách nhiệm của sinh viên trong sự nghiệp đổi mới và phát triển đất nước.","s":[{"h":"1. Thành tựu của công cuộc đổi mới","p":[{"t":"Kinh tế: Đất nước ra khỏi khủng hoảng kinh tế – xã hội và tình trạng kém phát triển; kinh tế tăng trưởng khá; kinh tế thị trường định hướng xã hội chủ nghĩa từng bước được hình thành và phát triển.","u":[]},{"t":"Chính trị – xã hội, quốc phòng – an ninh: Chính trị – xã hội ổn định; quốc phòng, an ninh được tăng cường; dân chủ xã hội chủ nghĩa được phát huy; khối đại đoàn kết toàn dân tộc được củng cố.","u":[]},{"t":"Văn hóa – xã hội: Đạt nhiều thành tựu quan trọng; đời sống vật chất và tinh thần của nhân dân được cải thiện.","u":[]},{"t":"Xây dựng Đảng và hệ thống chính trị: Công tác xây dựng Đảng, Nhà nước pháp quyền xã hội chủ nghĩa và hệ thống chính trị được đẩy mạnh; sức mạnh tổng hợp của đất nước được nâng lên; độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ được bảo vệ.","u":[]},{"t":"Đối ngoại: Quan hệ đối ngoại ngày càng mở rộng, đi vào chiều sâu; vị thế và uy tín của Việt Nam trên trường quốc tế được nâng cao.","u":[]}]},{"h":"2. Liên hệ trách nhiệm của sinh viên","p":[{"t":"Chủ động học tập, rèn luyện, nâng cao trình độ chuyên môn, kỹ năng và năng lực thích ứng với yêu cầu phát triển đất nước.","u":[]},{"t":"Có ý thức trách nhiệm công dân; chấp hành pháp luật, giữ gìn bản sắc văn hóa dân tộc và phát huy tinh thần đoàn kết.","u":[]},{"t":"Chủ động sáng tạo, ứng dụng khoa học – công nghệ, tích cực tham gia các hoạt động vì cộng đồng, góp phần xây dựng và bảo vệ Tổ quốc.","u":[]}]}]}],"chapters":{"1":{"t":"Đảng ra đời và lãnh đạo giành chính quyền","y":"1930–1945"},"2":{"t":"Hai cuộc kháng chiến, thống nhất đất nước","y":"1945–1975"},"3":{"t":"Quá độ lên chủ nghĩa xã hội và đổi mới","y":"1975 đến nay"}},"lessons":[{"id":"s11","ch":1,"t":"Nhập môn: đối tượng, chức năng, phương pháp","qs":[1,2,3,61],"p":["**Đối tượng:** ==sự ra đời, phát triển và hoạt động lãnh đạo của Đảng== qua các thời kỳ lịch sử.","**Ba chức năng:** nhận thức; giáo dục; dự báo và phê phán.","**Nhiệm vụ:** trình bày có hệ thống Cương lĩnh, đường lối; tái hiện tiến trình lãnh đạo, đấu tranh; tổng kết lịch sử của Đảng.","**Bốn phương pháp:** lịch sử; logic; tổng kết thực tiễn lịch sử; so sánh."]},{"id":"s12","ch":1,"t":"Nguyễn Ái Quốc chuẩn bị thành lập Đảng","qs":[16,19,20],"p":["**Bối cảnh:** các phong trào yêu nước theo khuynh hướng phong kiến và tư sản đều thất bại. Cách mạng ==khủng hoảng về đường lối cứu nước==.","**Tìm đường:** ra đi ngày 5-6-1911; tháng 7-1920 đọc Sơ thảo luận cương của Lênin về vấn đề dân tộc và thuộc địa; tháng 12-1920 tham gia sáng lập Đảng Cộng sản Pháp.","**Chuẩn bị về tư tưởng:** viết báo, tham gia sáng lập Le Paria (Người cùng khổ), tác phẩm Bản án chế độ thực dân Pháp (1925).","**Chuẩn bị về chính trị:** các bài giảng ở Quảng Châu in thành Đường Kách mệnh (1927).","**Chuẩn bị về tổ chức:** lập ==Hội Việt Nam Cách mạng Thanh niên (6-1925)==, tổ chức tiền thân của Đảng."]},{"id":"s13","ch":1,"t":"Hội nghị thành lập Đảng và Cương lĩnh đầu tiên","qs":[4,5,6,7,9,62,63,64,65],"p":["**Ba tổ chức cộng sản năm 1929:** Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng, Đông Dương Cộng sản Liên đoàn.","**Hội nghị hợp nhất:** ==từ 6-1 đến 7-2-1930 tại Cửu Long (Hồng Kông)==, Nguyễn Ái Quốc chủ trì. Dự họp có 2 đại biểu Đông Dương Cộng sản Đảng (Trịnh Đình Cửu, Nguyễn Đức Cảnh) và 2 đại biểu An Nam Cộng sản Đảng (Châu Văn Liêm, Nguyễn Thiệu). Ngày kỷ niệm thành lập Đảng là 3-2.","**Phương hướng chiến lược:** ==“tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản”==.","**Nhiệm vụ trước mắt:** đánh đổ đế quốc Pháp và phong kiến, làm cho nước Nam hoàn toàn độc lập.","**Lực lượng:** công nhân, nông dân là cơ bản, công nhân lãnh đạo; đoàn kết mọi giai cấp, lực lượng yêu nước, tiến bộ.","**Quy luật ra đời:** chủ nghĩa Mác – Lênin + phong trào công nhân + ==phong trào yêu nước==. Từ đây phong trào công nhân hoàn toàn tự giác."]},{"id":"s14","ch":1,"t":"Luận cương 10-1930, khôi phục phong trào, Đại hội I","qs":[8,10,11,12,17,18,66],"p":["**Hội nghị Trung ương lần thứ nhất (10-1930):** đổi tên Đảng thành Đảng Cộng sản Đông Dương, thông qua Luận cương do ==Trần Phú== soạn và bầu ông làm Tổng Bí thư đầu tiên.","**Vai trò của Đảng trong Luận cương:** sự lãnh đạo của Đảng là ==“điều kiện cốt yếu”== cho thắng lợi của cách mạng.","**1930–1931:** cao trào cách mạng, đỉnh cao là Xô viết Nghệ – Tĩnh.","**6-1932:** công bố Chương trình hành động, nêu các yêu cầu trước mắt: quyền tự do dân chủ, bỏ thuế thân và các thuế vô lý, bỏ độc quyền rượu, muối, thuốc phiện.","**3-1935:** Đại hội I họp ở ==Ma Cao==, đánh dấu hệ thống tổ chức của Đảng được khôi phục."],"table":{"cap":"Cương lĩnh đầu tiên và Luận cương: dễ nhầm nhất chương 1","h":["","Cương lĩnh (đầu 1930)","Luận cương (10-1930)"],"r":[["Người soạn","Nguyễn Ái Quốc","Trần Phú"],["Thông qua tại","Hội nghị thành lập Đảng","Hội nghị Trung ương lần thứ nhất"],["Trọng tâm","Đặt giải phóng dân tộc lên hàng đầu","Nhấn mạnh đấu tranh giai cấp và cách mạng ruộng đất"],["Lực lượng","Công nông là gốc, đoàn kết rộng rãi các tầng lớp yêu nước","Chủ yếu là công nhân và nông dân, chưa đánh giá đúng các tầng lớp khác"],["Lãnh đạo","Giai cấp công nhân thông qua Đảng","Giai cấp công nhân thông qua Đảng"]]}},{"id":"s15","ch":1,"t":"Chuyển hướng chiến lược và Cách mạng Tháng Tám","qs":[13,14,15,67,68,69,70],"es":[91],"p":["**Chuyển hướng chiến lược (1939–1941):** hoàn chỉnh tại Hội nghị Trung ương 8 (5-1941), đặt giải phóng dân tộc lên hàng đầu, lập Mặt trận Việt Minh. Nhiệm vụ trung tâm: ==xúc tiến chuẩn bị khởi nghĩa vũ trang==.","**Đề cương văn hóa Việt Nam (1943):** Trường Chinh khởi thảo, ba nguyên tắc ==dân tộc hóa, khoa học hóa, đại chúng hóa==.","**22-12-1944:** thành lập Đội Việt Nam Tuyên truyền giải phóng quân.","**16-8-1945, Quốc dân Đại hội Tân Trào:** tán thành Tổng khởi nghĩa và Mười chính sách của Việt Minh; quyết định quốc kỳ, quốc ca; lập Ủy ban Dân tộc giải phóng do ==Hồ Chí Minh làm Chủ tịch==.","**Tổng khởi nghĩa:** Hà Nội 19-8, Huế 23-8, Sài Gòn 25-8.","**2-9-1945, Tuyên ngôn Độc lập:** tuyên bố nước Việt Nam Dân chủ Cộng hòa ra đời, khẳng định quyền độc lập, tự do và ý chí bảo vệ nền độc lập ấy."]},{"id":"s21","ch":2,"t":"Giữ vững chính quyền 1945–1946","qs":[21,24,25,71,72],"p":["**3-9-1945:** Chính phủ lâm thời họp phiên đầu, nêu nhiệm vụ ==diệt giặc đói, giặc dốt, giặc ngoại xâm==. Về văn hóa: chống nạn mù chữ và giáo dục lại tinh thần nhân dân.","**25-11-1945, Chỉ thị “Kháng chiến, kiến quốc”:** kẻ thù chính là ==thực dân Pháp xâm lược==.","**Bốn nhiệm vụ cấp bách:** củng cố chính quyền cách mạng; chống thực dân Pháp xâm lược; bài trừ nội phản; cải thiện đời sống nhân dân.","**6-1-1946:** Tổng tuyển cử đầu tiên. **2-3-1946:** Quốc hội khóa I họp phiên đầu, Nguyễn Văn Tố đứng đầu Ban Thường trực.","**Hòa hoãn với Pháp:** Hiệp định Sơ bộ 6-3-1946 và Tạm ước 14-9-1946."]},{"id":"s22","ch":2,"t":"Kháng chiến chống Pháp 1946–1954","qs":[22,23,26,36,73,74,75,76,77],"p":["**19-12-1946:** Hồ Chí Minh viết Lời kêu gọi Toàn quốc kháng chiến.","**Ba văn kiện của đường lối:** Toàn dân kháng chiến (12-12-1946); Lời kêu gọi toàn quốc kháng chiến (19-12-1946); Kháng chiến nhất định thắng lợi (1947, Trường Chinh).","**Phương châm:** ==toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính==. Kháng chiến toàn dân là đem toàn bộ sức dân, tài dân, lực dân tham gia kháng chiến.","**Ba thứ quân:** bộ đội chủ lực, bộ đội địa phương, dân quân du kích.","**Đại hội II (11 đến 19-2-1951):** họp tại xã ==Vinh Quang, Chiêm Hóa, Tuyên Quang==, đưa Đảng ra công khai với tên Đảng Lao động Việt Nam.","**7-5-1954:** chiến thắng Điện Biên Phủ. **8-5-1954:** Hội nghị Giơnevơ bàn về Đông Dương, ==Phạm Văn Đồng== làm trưởng đoàn Việt Nam; Hiệp định ký ngày 21-7-1954.","**Ý nghĩa Giơnevơ:** mở ra trang sử mới, mở đường cho nhân dân ba nước Đông Dương giành độc lập, thống nhất hoàn toàn."]},{"id":"s23","ch":2,"t":"Hai miền, hai nhiệm vụ chiến lược 1954–1965","qs":[27,28,29,30,37,78,79],"p":["**Miền Bắc (9-1954):** trước mắt ==hàn gắn vết thương chiến tranh, phục hồi kinh tế quốc dân==.","**Miền Nam (9-1954):** đấu tranh đòi thi hành Hiệp định; chuyển hướng công tác; tập hợp mọi lực lượng dân tộc, dân chủ, hòa bình.","**Đồng khởi (1959–1960):** bước ngoặt chuyển cách mạng miền Nam từ ==giữ gìn lực lượng sang tiến công==.","**Đại hội III (9-1960):** hai chiến lược cách mạng ở hai miền. Triển vọng: “Nam Bắc nhất định sum họp một nhà”.","**20-12-1960:** Mặt trận Dân tộc giải phóng miền Nam Việt Nam thành lập tại Tân Lập (Tây Ninh), ==Nguyễn Hữu Thọ== làm Chủ tịch.","**15-2-1961:** thống nhất lực lượng vũ trang thành ==Quân giải phóng miền Nam Việt Nam==."]},{"id":"s24","ch":2,"t":"Đánh bại chiến tranh xâm lược, thống nhất đất nước 1965–1975","qs":[31,32,33,34,35,38,39,40,80],"es":[92],"p":["**Mậu Thân 1968 (đêm 30 rạng 31-1):** buộc Mỹ xuống thang và ==ngồi vào đàm phán ở Paris==.","**18 đến 30-12-1972:** “Điện Biên Phủ trên không” đánh bại cuộc tập kích B52, dẫn tới ==Hiệp định Paris 27-1-1973==.","**18-3-1975:** sau Buôn Ma Thuột và Tây Nguyên, Bộ Chính trị quyết tâm giải phóng miền Nam trong năm 1975.","**Ba đòn năm 1975:** Tây Nguyên (mở đầu), Huế – Đà Nẵng, ==Chiến dịch Hồ Chí Minh từ 26-4 đến 30-4==."],"table":{"cap":"Các chiến lược chiến tranh của Mỹ ở miền Nam","h":["Chiến lược","Thời gian","Thắng lợi tiêu biểu của ta"],"r":[["Chiến tranh đơn phương","1954–1960","Phong trào Đồng khởi"],["Chiến tranh đặc biệt","1961–1965","Ấp Bắc (1-1963), Bình Giã (cuối 1964)"],["Chiến tranh cục bộ","1965–1968","Vạn Tường (8-1965), Mậu Thân 1968"],["Việt Nam hóa chiến tranh","1969–1973","Tiến công chiến lược 1972, “Điện Biên Phủ trên không”"]]}},{"id":"s31","ch":3,"t":"Thống nhất đất nước, Đại hội IV và V","qs":[41,42,43,56,57],"p":["**Hội nghị Trung ương 24 khóa III (8-1975):** chủ trương hoàn thành thống nhất nước nhà, đưa cả nước tiến lên chủ nghĩa xã hội.","**24-6 đến 3-7-1976:** Quốc hội thống nhất họp kỳ đầu, đặt tên nước ==Cộng hòa Xã hội chủ nghĩa Việt Nam==, đổi tên Sài Gòn thành Thành phố Hồ Chí Minh. Chủ tịch nước Tôn Đức Thắng, Chủ tịch Quốc hội Trường Chinh, Thủ tướng Phạm Văn Đồng.","**Đại hội IV (12-1976):** đại hội toàn thắng của sự nghiệp giải phóng dân tộc; đổi tên Đảng thành ==Đảng Cộng sản Việt Nam==.","**Đại hội V (3-1982):** ==hai nhiệm vụ chiến lược==, xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc."]},{"id":"s32","ch":3,"t":"Đường lối đổi mới và các Cương lĩnh","qs":[58,59,60,84,85,86,90],"es":[94,95],"p":["**Đại hội VI (12-1986):** khởi xướng ==đổi mới toàn diện==. Ba chương trình kinh tế lớn: lương thực – thực phẩm, hàng tiêu dùng, hàng xuất khẩu.","**Đại hội VII (6-1991):** thông qua Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội.","**Đại hội XI (1-2011):** Cương lĩnh bổ sung, phát triển, thêm hai đặc trưng: ==“Dân giàu, nước mạnh, dân chủ, công bằng, văn minh”== và “Có Nhà nước pháp quyền xã hội chủ nghĩa của nhân dân, do nhân dân, vì nhân dân do Đảng Cộng sản lãnh đạo”.","**Mục tiêu tổng quát của đổi mới:** xây dựng thành công chủ nghĩa xã hội và bảo vệ vững chắc Tổ quốc.","**Ba thắng lợi vĩ đại từ 1930:** Cách mạng Tháng Tám; các cuộc kháng chiến giải phóng dân tộc, bảo vệ Tổ quốc; sự nghiệp đổi mới."]},{"id":"s33","ch":3,"t":"Kinh tế thị trường, công nghiệp hóa, hiện đại hóa","qs":[44,49,50,51,52,81,82,87,88],"p":["**Mục tiêu kinh tế thị trường định hướng xã hội chủ nghĩa:** “Dân giàu, nước mạnh, dân chủ, công bằng, văn minh”.","**Đại hội X (2006):** cho phép ==đảng viên làm kinh tế tư nhân==, kể cả tư bản tư nhân.","**Đại hội XI (2011), ba đột phá chiến lược:** ==thể chế, nguồn nhân lực, kết cấu hạ tầng==.","**Đại hội XII (2016), bốn thành phần kinh tế:** nhà nước; tập thể; tư nhân; có vốn đầu tư nước ngoài.","**Động lực của công nghiệp hóa, hiện đại hóa (Đại hội XII):** khoa học, công nghệ, tri thức và nguồn nhân lực chất lượng cao.","**Năm yếu tố tăng trưởng:** vốn; khoa học và công nghệ; con người; cơ cấu kinh tế; thể chế chính trị và quản lý nhà nước. Quyết định là ==con người==.","**Kinh tế tư nhân (Trung ương 5 khóa XII, 2017):** “một động lực quan trọng của nền kinh tế”."]},{"id":"s34","ch":3,"t":"Văn hóa, hệ thống chính trị, đối ngoại","qs":[45,46,47,48,53,54,55,83,89],"es":[93],"p":["**Trung ương 9 khóa XI (2014), trọng tâm văn hóa:** xây dựng ==con người có nhân cách, lối sống tốt đẹp==, với các đặc tính yêu nước, nhân ái, nghĩa tình, trung thực, đoàn kết, cần cù, sáng tạo.","**Văn hóa tiên tiến:** yêu nước và tiến bộ, cốt lõi là lý tưởng độc lập dân tộc và chủ nghĩa xã hội.","**Trí thức:** cùng công nhân, nông dân là nền tảng của sự nghiệp xây dựng, phát triển văn hóa.","**Hệ thống chính trị:** Đảng; Nhà nước; Mặt trận Tổ quốc và các đoàn thể chính trị – xã hội.","**Trung ương 8 khóa XI (2013):** nguyên tắc ==vừa hợp tác, vừa đấu tranh==. Đối tác là những ai tôn trọng độc lập, chủ quyền, thiết lập và mở rộng quan hệ hữu nghị, hợp tác, bình đẳng, cùng có lợi với Việt Nam.","**Đại hội XII:** bảo đảm lợi ích tối cao của quốc gia – dân tộc; ==hội nhập kinh tế là trọng tâm==, các lĩnh vực khác tạo thuận lợi cho hội nhập kinh tế."]}],"timeline":[[1,"5-6-1911","Nguyễn Tất Thành ra đi tìm đường cứu nước từ bến Nhà Rồng"],[1,"7-1920","Nguyễn Ái Quốc đọc Sơ thảo luận cương của Lênin về vấn đề dân tộc và thuộc địa"],[1,"6-1925","Thành lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu",[16]],[1,"8-1925","Bãi công Ba Son, phong trào công nhân bước đầu chuyển sang tự giác",[9]],[1,"1927","Xuất bản Đường Kách mệnh"],[1,"Năm 1929","Ba tổ chức cộng sản lần lượt ra đời",[4]],[1,"6-1 đến 7-2-1930","Hội nghị thành lập Đảng tại Cửu Long (Hồng Kông)",[5,62]],[1,"3-2-1930","Ngày kỷ niệm thành lập Đảng",[6]],[1,"10-1930","Hội nghị Trung ương lần thứ nhất, thông qua Luận cương, bầu Trần Phú làm Tổng Bí thư",[8,10,18]],[1,"6-1932","Công bố Chương trình hành động của Đảng Cộng sản Đông Dương",[12]],[1,"3-1935","Đại hội I tại Ma Cao",[17]],[1,"5-1941","Hội nghị Trung ương 8, hoàn chỉnh chuyển hướng chiến lược, lập Việt Minh",[67,68]],[1,"Năm 1943","Đề cương văn hóa Việt Nam",[69]],[1,"22-12-1944","Thành lập Đội Việt Nam Tuyên truyền giải phóng quân",[15]],[1,"16-8-1945","Quốc dân Đại hội họp tại Tân Trào",[13,14]],[1,"19-8-1945","Khởi nghĩa thắng lợi ở Hà Nội"],[1,"2-9-1945","Tuyên ngôn Độc lập, nước Việt Nam Dân chủ Cộng hòa ra đời",[70]],[2,"3-9-1945","Chính phủ lâm thời họp phiên đầu: diệt giặc đói, giặc dốt, giặc ngoại xâm",[24,71]],[2,"25-11-1945","Chỉ thị “Kháng chiến, kiến quốc”",[21,72]],[2,"6-1-1946","Tổng tuyển cử bầu Quốc hội khóa I"],[2,"2-3-1946","Quốc hội khóa I họp phiên đầu tiên tại Nhà hát lớn Hà Nội",[25]],[2,"12-12-1946","Chỉ thị Toàn dân kháng chiến",[23]],[2,"19-12-1946","Hồ Chí Minh viết Lời kêu gọi Toàn quốc kháng chiến",[22,23]],[2,"11 đến 19-2-1951","Đại hội II tại Vinh Quang, Chiêm Hóa, Tuyên Quang",[36,73]],[2,"7-5-1954","Chiến thắng Điện Biên Phủ"],[2,"8-5-1954","Hội nghị Giơnevơ bàn về Đông Dương",[75,76]],[2,"21-7-1954","Ký Hiệp định Giơnevơ"],[2,"9-1954","Bộ Chính trị nêu nhiệm vụ trước mắt của hai miền",[27,28]],[2,"9-1960","Đại hội III tại Hà Nội",[30,78]],[2,"20-12-1960","Thành lập Mặt trận Dân tộc giải phóng miền Nam Việt Nam",[29]],[2,"15-2-1961","Thống nhất lực lượng vũ trang thành Quân giải phóng miền Nam Việt Nam",[79]],[2,"30 rạng 31-1-1968","Tổng tiến công và nổi dậy Tết Mậu Thân",[38,40]],[2,"18 đến 30-12-1972","Trận “Điện Biên Phủ trên không”",[31]],[2,"27-1-1973","Ký Hiệp định Paris",[32]],[2,"10-3-1975","Trận Buôn Ma Thuột, then chốt của Chiến dịch Tây Nguyên",[33,80]],[2,"18-3-1975","Bộ Chính trị quyết định giải phóng miền Nam trong năm 1975",[39]],[2,"26-4-1975","Mở màn Chiến dịch Hồ Chí Minh",[34]],[2,"30-4-1975","Giải phóng hoàn toàn miền Nam",[35]],[3,"8-1975","Hội nghị Trung ương 24 khóa III chủ trương thống nhất nước nhà",[56]],[3,"24-6 đến 3-7-1976","Quốc hội nước Việt Nam thống nhất họp kỳ thứ nhất",[41]],[3,"12-1976","Đại hội IV, đổi tên thành Đảng Cộng sản Việt Nam",[42,57]],[3,"3-1982","Đại hội V, hai nhiệm vụ chiến lược",[43]],[3,"12-1986","Đại hội VI, khởi xướng đổi mới",[58]],[3,"6-1991","Đại hội VII, thông qua Cương lĩnh 1991",[85]],[3,"4-2006","Đại hội X, cho phép đảng viên làm kinh tế tư nhân",[44]],[3,"1-2011","Đại hội XI, Cương lĩnh bổ sung, phát triển 2011",[49,59,86]],[3,"Năm 2013","Hội nghị Trung ương 8 khóa XI, chiến lược bảo vệ Tổ quốc",[48,83]],[3,"Năm 2014","Hội nghị Trung ương 9 khóa XI về văn hóa, con người",[45,46,47]],[3,"1-2016","Đại hội XII",[50,51,53,55,87,88,89]],[3,"Năm 2017","Hội nghị Trung ương 5 khóa XII về kinh tế tư nhân",[52]]],"congress":[["I","27 đến 31-3-1935","Ma Cao (Trung Quốc)","Lê Hồng Phong","Đánh dấu hệ thống tổ chức của Đảng được khôi phục"],["II","11 đến 19-2-1951","Tuyên Quang","Trường Chinh","Đảng ra công khai, lấy tên Đảng Lao động Việt Nam. Hồ Chí Minh là Chủ tịch Đảng"],["III","5 đến 10-9-1960","Hà Nội","Lê Duẩn (Bí thư thứ nhất)","Hai chiến lược cách mạng ở hai miền. Hồ Chí Minh là Chủ tịch Đảng"],["IV","14 đến 20-12-1976","Hà Nội","Lê Duẩn","Đổi tên thành Đảng Cộng sản Việt Nam, đưa cả nước lên chủ nghĩa xã hội"],["V","27 đến 31-3-1982","Hà Nội","Lê Duẩn","Hai nhiệm vụ chiến lược: xây dựng và bảo vệ Tổ quốc"],["VI","15 đến 18-12-1986","Hà Nội","Nguyễn Văn Linh","Khởi xướng đổi mới toàn diện"],["VII","24 đến 27-6-1991","Hà Nội","Đỗ Mười","Cương lĩnh 1991"],["VIII","28-6 đến 1-7-1996","Hà Nội","Đỗ Mười","Đẩy mạnh công nghiệp hóa, hiện đại hóa. Lê Khả Phiêu làm Tổng Bí thư từ 12-1997"],["IX","19 đến 22-4-2001","Hà Nội","Nông Đức Mạnh","Xác định mô hình kinh tế thị trường định hướng xã hội chủ nghĩa"],["X","18 đến 25-4-2006","Hà Nội","Nông Đức Mạnh","Đảng viên được làm kinh tế tư nhân"],["XI","12 đến 19-1-2011","Hà Nội","Nguyễn Phú Trọng","Cương lĩnh bổ sung, phát triển 2011; ba đột phá chiến lược"],["XII","20 đến 28-1-2016","Hà Nội","Nguyễn Phú Trọng","Lợi ích tối cao của quốc gia – dân tộc; hội nhập kinh tế là trọng tâm"],["XIII","25-1 đến 1-2-2021","Hà Nội","Nguyễn Phú Trọng","Khát vọng phát triển đất nước, tầm nhìn đến 2045. Tô Lâm làm Tổng Bí thư từ 8-2024"],["XIV","1-2026, bế mạc 23-1","Hà Nội","Tô Lâm","Phương châm: Đoàn kết, Dân chủ, Kỷ cương, Đột phá, Phát triển"]],"tips":{"2":"Đọc gọn **Sử – Lô – Tổng – So**: lịch sử, logic, tổng kết, so sánh.","3":"**Biết – Dạy – Đoán**: nhận thức là để biết, giáo dục là để dạy, dự báo và phê phán là để đoán.","4":"Thứ tự ra đời đi theo miền: **Bắc – Nam – Trung**.","5":"Công thức **2 + 2 + 1**: hai đại biểu Đông Dương, hai đại biểu An Nam, một người chủ trì.","6":"Đọc liền **3 – 2 – 30**.","7":"Cương lĩnh nhìn xa, nên câu đúng là câu dài nhất, có đích đến là xã hội cộng sản.","8":"Các Tổng Bí thư đầu tiên: **Phú – Phong – Tập** (Trần Phú 1930, Lê Hồng Phong 1935, Hà Huy Tập 1936).","9":"Có **Đảng** thì mới **tự giác**.","10":"Hai “cương” hai người: **Cương lĩnh – Nguyễn Ái Quốc**, **Luận cương – Trần Phú**. Luận cương đến sau, do Tổng Bí thư đầu tiên viết.","13":"16-8 họp Quốc dân Đại hội, đúng **3 ngày sau** (19-8) Hà Nội khởi nghĩa thắng lợi.","15":"**22 – 12 – 44**: ngày 22 và năm 44 đều lặp đôi.","16":"Hội năm **25**, Đảng năm **30**: cách nhau đúng 5 năm.","17":"Đại hội **M**ột họp ở **M**a Cao, cùng chữ M. Tháng **3** năm **35**.","18":"Hai “cương” hai người: **Cương lĩnh – Nguyễn Ái Quốc**, **Luận cương – Trần Phú**.","19":"**Báo – Sách – Hội** ứng với **Tư tưởng – Chính trị – Tổ chức**.","22":"Chỉ thị ngày **12**-12, Lời kêu gọi ngày **19**-12: cách nhau đúng một tuần.","23":"Đi theo thứ tự **Chỉ thị – Lời kêu gọi – Tác phẩm**, ngày càng dài hơn.","24":"**Đói – Dốt – Ngoại xâm**.","25":"**T**hường **t**rực – **T**ố, cùng chữ T.","26":"**Chủ – Địa – Du**: chủ lực, địa phương, du kích.","29":"Hai ông hai chức: **Thọ – Mặt trận** (1960), **Phát – Chính phủ** (1969).","30":"Dãy **3 – 6 – 9**: Đại hội 3, năm 60, tháng 9.","31":"**12** ngày đêm, tháng **12**, năm **72**.","32":"Thắng năm **72**, ký ngày **27**: đảo hai chữ số.","33":"Đi **từ rừng, xuống biển, vào thành phố**: Tây Nguyên, Huế – Đà Nẵng, Sài Gòn.","34":"Từ 26 đến 30-4, gói gọn trong **5 ngày**.","36":"Đại hội **2** họp tháng **2**.","37":"Đồng **khởi** là lúc khởi đầu thế tiến công.","39":"Càng thắng hạn càng ngắn: 18-3 nói “**trong năm 1975**”, 25-3 nói “**trước mùa mưa**”.","40":"**M**ậu Thân **m**ở đàm phán, “trên không” mới ép **ký**.","43":"Đại hội **V**: **v**ừa xây dựng, **v**ừa bảo **v**ệ.","44":"Đại hội **X**: đảng viên được **x**ắn tay làm kinh tế tư nhân.","45":"Bảy đặc tính: **Yêu – Nhân – Nghĩa – Trung – Đoàn – Cần – Sáng**.","49":"**Thể – Nhân – Hạ**: thể chế, nhân lực, hạ tầng.","50":"**Khoa – Công – Tri – Nhân**: khoa học, công nghệ, tri thức, nhân lực.","52":"**Nhà nước chủ đạo, tư nhân động lực.**","53":"Thấy chữ “**tối cao**” thì nghĩ tới Đại hội **XII**.","56":"Hội nghị **24**, tháng **8**: 2 × 4 = 8.","57":"Tên đổi hai lần cần nhớ: **II là Lao động, IV là Cộng sản**.","58":"Đại hội **6**, năm 8**6**.","59":"Đại hội **XI** (11), năm 20**11**.","62":"Công thức **2 + 2 + 1**, họp “**6-1 đến 7-2**”: mỗi số tăng thêm một.","64":"**Công nông là gốc, công nhân cầm lái, cả nước đi cùng.**","65":"**Mác – Công – Nước**: Mác – Lênin, công nhân, yêu nước.","69":"**Dân – Khoa – Đại**.","72":"**Củng – Chống – Bài – Cải**: củng cố, chống Pháp, bài trừ, cải thiện.","73":"**Vinh Quang – Chiêm Hóa – Tuyên Quang**: chữ Quang ở hai đầu. Đại hội 2, tháng 2.","77":"**Dân – Diện – Lâu – Mình**: toàn dân, toàn diện, lâu dài, sức mình.","80":"Từ **10-3** ở Buôn Ma Thuột đến **30-4** ở Sài Gòn.","82":"**Vốn – Khoa – Người – Cơ – Thể**, Người đứng giữa vì là yếu tố quyết định.","85":"Đại hội VII gắn với **Cương lĩnh 1991**, Đại hội XI **bổ sung** năm 2011: cách nhau 20 năm.","87":"**Nhà – Tập – Tư – Ngoại**.","88":"**Khoa – Công – Tri – Nhân**.","89":"**Kinh tế đi trước, các lĩnh vực khác mở đường.**","90":"Ba chữ theo thời gian: **Tháng Tám – Kháng chiến – Đổi mới**."},"keys":{"61":[["sự ra đời","ra doi"],["phát triển","phat trien"],["hoạt động lãnh đạo","lanh dao"]],"62":[["6-1 đến 7-2-1930","6\\s*[-/.]\\s*1\\b.*7\\s*[-/.]\\s*2\\b"],["Cửu Long (Hồng Kông)","cuu long|hong kong|huong cang"],["2 đại biểu Đông Dương Cộng sản Đảng","dong duong cong san dang|trinh dinh cuu|nguyen duc canh"],["2 đại biểu An Nam Cộng sản Đảng","an nam|chau van liem|nguyen thieu"],["Nguyễn Ái Quốc chủ trì","nguyen ai quoc"]],"63":[["đánh đổ đế quốc Pháp","de quoc|phap"],["đánh đổ phong kiến","phong kien"],["nước Nam độc lập","doc lap"]],"64":[["công nhân, nông dân","cong nhan.*nong dan|nong dan.*cong nhan|cong nong"],["công nhân lãnh đạo","cong nhan.*lanh dao|lanh dao.*cong nhan"],["đoàn kết các giai cấp","doan ket"]],"65":[["chủ nghĩa Mác – Lênin","\\bmac\\b"],["phong trào công nhân","cong nhan"],["phong trào yêu nước","yeu nuoc"]],"66":[["điều kiện cốt yếu","cot yeu"]],"67":[["xúc tiến chuẩn bị","chuan bi"],["khởi nghĩa vũ trang","khoi nghia"]],"68":[["ngọn cờ dẫn đường","ngon co|dan duong"],["đánh Pháp, đuổi Nhật","phap.*nhat|nhat.*phap"],["độc lập, tự do","doc lap|tu do"]],"69":[["dân tộc hóa","dan toc"],["khoa học hóa","khoa hoc"],["đại chúng hóa","dai chung"]],"70":[["nước Việt Nam Dân chủ Cộng hòa ra đời","dan chu cong hoa|ra doi"],["quyền độc lập, tự do","doc lap|tu do"],["ý chí bảo vệ nền độc lập","y chi|bao ve"]],"71":[["chống nạn mù chữ","mu chu"],["giáo dục lại tinh thần","tinh than"]],"72":[["củng cố chính quyền","cung co"],["chống Pháp xâm lược","phap"],["bài trừ nội phản","noi phan"],["cải thiện đời sống","doi song"]],"73":[["11 đến 19-2-1951","11\\b.*19\\s*[-/.]\\s*2"],["xã Vinh Quang (Kim Bình)","vinh quang|kim binh"],["huyện Chiêm Hóa","chiem hoa"],["tỉnh Tuyên Quang","tuyen quang"]],"74":[["sức dân, tài dân, lực dân","suc dan|tai dan|luc dan"],["động viên toàn dân tham gia","dong vien|tham gia"]],"75":[["trang sử mới","trang su"],["độc lập, thống nhất hoàn toàn","doc lap|thong nhat"],["ba nước Đông Dương","dong duong"]],"76":[["Phạm Văn Đồng","pham van dong"]],"77":[["toàn dân","toan dan"],["toàn diện","toan dien"],["lâu dài","lau dai|truong ky"],["dựa vào sức mình là chính","suc minh|tu luc"]],"78":[["thắng lợi cuối cùng thuộc về ta","thang loi"],["Nam Bắc sum họp một nhà","sum hop"]],"79":[["Quân giải phóng miền Nam","quan giai phong"]],"80":[["55 ngày đêm","\\b55\\b"],["từ 10-3","10\\s*[-/.]\\s*3"],["đến 30-4-1975","30\\s*[-/.]\\s*4"]],"81":[["dân giàu","dan giau"],["nước mạnh","nuoc manh"],["dân chủ","dan chu"],["công bằng","cong bang"],["văn minh","van minh"]],"82":[["vốn","\\bvon\\b"],["khoa học và công nghệ","khoa hoc|cong nghe"],["con người","con nguoi"],["cơ cấu kinh tế","co cau"],["thể chế, quản lý nhà nước","the che|quan ly"],["con người quyết định","con nguoi.*quyet dinh|quyet dinh.*con nguoi"]],"83":[["tôn trọng độc lập, chủ quyền","ton trong|chu quyen"],["hữu nghị, hợp tác","huu nghi|hop tac"],["bình đẳng, cùng có lợi","binh dang|cung co loi"]],"84":[["xây dựng chủ nghĩa xã hội","xay dung"],["bảo vệ Tổ quốc","bao ve"]],"85":[["Cương lĩnh xây dựng đất nước","cuong linh"],["thời kỳ quá độ, năm 1991","qua do|1991"]],"86":[["dân giàu, nước mạnh, dân chủ, công bằng, văn minh","dan giau"],["Nhà nước pháp quyền xã hội chủ nghĩa","phap quyen"]],"87":[["nhà nước","nha nuoc"],["tập thể","tap the"],["tư nhân","tu nhan"],["vốn đầu tư nước ngoài","nuoc ngoai|fdi"]],"88":[["khoa học","khoa hoc"],["công nghệ","cong nghe"],["tri thức","tri thuc"],["nhân lực chất lượng cao","nhan luc"]],"89":[["kinh tế là trọng tâm","trong tam"],["lĩnh vực khác tạo thuận lợi","thuan loi"]],"90":[["Cách mạng Tháng Tám","thang tam|1945"],["các cuộc kháng chiến","khang chien"],["sự nghiệp đổi mới","doi moi"]]},"cues":{"91":[["Nước – Dân – Thế giới – Lý luận",["Đập tan ách thống trị, lập nước mới","Kỷ nguyên độc lập, dân làm chủ","Góp phần làm sụp đổ chủ nghĩa thực dân cũ","Làm giàu lý luận Mác – Lênin"]],["Yêu nước – Học – Giữ",["Lòng yêu nước","Học tập, rèn luyện","Giữ thành quả, bảo vệ chủ quyền"]]],"92":[["Đường lối – Đoàn kết – Hình thức – Thời đại – Quyết định",[]],["Yêu nước – Học – Giữ",["Truyền thống yêu nước","Học tập, rèn luyện","Bảo vệ chủ quyền, chấp hành pháp luật"]]],"93":[["Độc lập – Đa dạng – Hội nhập – Thời đại – Vị thế",["Độc lập, tự chủ, lợi ích quốc gia","Đa phương hóa, đa dạng hóa","Hội nhập toàn diện, kinh tế là trọng tâm","Sức mạnh dân tộc và thời đại","Nâng vị thế, giữ chủ quyền"]],["Học – Giữ – Bảo vệ – Quảng bá",["Chuyên môn, ngoại ngữ, kỹ năng số","Tiếp thu tinh hoa, giữ bản sắc","Bảo vệ lợi ích quốc gia","Giao lưu, quảng bá Việt Nam"]]],"94":[["Tư duy – Kinh tế – Đối ngoại – Nhà nước – Đảng",[]],["Mục tiêu – Thực tiễn – Dân – Thời đại – Đảng",["Kiên định mục tiêu","Xuất phát từ thực tiễn","Lấy dân làm gốc","Sức mạnh dân tộc và thời đại","Xây dựng Đảng vững mạnh"]]],"95":[["Kinh tế – Chính trị – Văn hóa – Xây dựng Đảng – Đối ngoại",[]],["Học – Trách nhiệm – Sáng tạo",["Học tập, nâng trình độ","Trách nhiệm công dân, giữ bản sắc","Sáng tạo, ứng dụng khoa học – công nghệ"]]]},"why2":[["s12","Vì sao các phong trào yêu nước trước năm 1930 đều thất bại?","Thiếu một đường lối đúng và một tổ chức đủ sức lãnh đạo, chưa tập hợp được đông đảo công nhân, nông dân. Vì vậy điều cách mạng cần nhất lúc đó là đường lối, và Đảng ra đời để giải quyết đúng chỗ thiếu này."],["s13","Vì sao cuối năm 1929 phải hợp nhất ngay ba tổ chức cộng sản?","Ba tổ chức cùng mục tiêu nhưng hoạt động riêng rẽ, tranh giành ảnh hưởng với nhau. Để lâu sẽ chia rẽ phong trào, nên cần một đảng duy nhất với một Cương lĩnh chung."],["s14","Cương lĩnh đầu tiên đúng hơn Luận cương 10-1930 ở điểm nào, và vì sao điểm đó quan trọng?","Cương lĩnh đặt giải phóng dân tộc lên hàng đầu và đoàn kết rộng rãi. Việt Nam là nước thuộc địa, mâu thuẫn gay gắt nhất là giữa dân tộc với đế quốc. Đến Hội nghị Trung ương 8 (5-1941), Đảng trở lại và phát triển tinh thần này."],["s15","Vì sao trong những năm 1939–1941 Đảng phải chuyển hướng chiến lược?","Chiến tranh thế giới bùng nổ, Pháp tăng cường đàn áp, Nhật kéo vào Đông Dương, nên mâu thuẫn dân tộc lên đến đỉnh điểm. Nếu không giành được độc lập thì quyền lợi của mọi giai cấp cũng không thể đòi được."],["s15","Vì sao Cách mạng Tháng Tám thắng nhanh và ít đổ máu?","Thời cơ đến khi Nhật đầu hàng Đồng minh, chính quyền tay sai hoang mang, quân Đồng minh chưa kịp vào. Đảng đã chuẩn bị lực lượng suốt 15 năm nên chớp được thời cơ ngắn đó."],["s21","Sau Cách mạng Tháng Tám có nhiều kẻ thù, vì sao Đảng xác định thực dân Pháp là kẻ thù chính?","Pháp đã cai trị Việt Nam, quyết tâm quay lại và đã nổ súng ở Nam Bộ từ ngày 23-9-1945. Quân Tưởng đông nhưng vào với danh nghĩa tạm thời, sớm muộn phải rút. Chưa đủ sức đánh tất cả cùng lúc thì phải tập trung vào kẻ thù nguy hiểm nhất."],["s22","Vì sao kháng chiến chống Pháp phải “lâu dài” và “dựa vào sức mình là chính”?","Ban đầu địch mạnh hơn hẳn về quân sự, ta cần thời gian để chuyển yếu thành mạnh. Trong mấy năm đầu ta chiến đấu trong vòng vây, đến năm 1950 mới có nước đặt quan hệ ngoại giao, nên phải tự lực trước hết."],["s23","Vì sao sau năm 1954 Đảng tiến hành đồng thời hai chiến lược cách mạng ở hai miền?","Đất nước tạm chia cắt, mỗi miền có hoàn cảnh khác nhau. Miền Bắc xây dựng để làm hậu phương vững chắc, miền Nam trực tiếp đánh đổ ách thống trị. Cả hai chung một mục tiêu là thống nhất đất nước."],["s23","Vì sao phong trào Đồng khởi nổ ra vào cuối năm 1959?","Chính quyền Ngô Đình Diệm khủng bố quyết liệt, có Luật 10/59, khiến nhân dân không thể chỉ đấu tranh chính trị. Nghị quyết Trung ương 15 (1-1959) cho phép dùng bạo lực cách mạng, nên phong trào bùng lên."],["s24","Mậu Thân 1968 có nhiều tổn thất, vì sao vẫn được coi là bước ngoặt?","Cuộc tiến công làm lung lay ý chí xâm lược của Mỹ. Mỹ phải xuống thang chiến tranh, ngừng ném bom miền Bắc và nhận đàm phán ở Paris."],["s24","Vì sao chọn Tây Nguyên làm hướng mở đầu cuộc Tổng tiến công năm 1975?","Tây Nguyên là địa bàn chiến lược, từ đó có thể tỏa xuống đồng bằng ven biển và chia cắt miền Nam. Địch lại phán đoán sai hướng tiến công nên bố trí lực lượng ở đây mỏng."],["s32","Vì sao đến năm 1986 Đảng phải đổi mới?","Cơ chế tập trung quan liêu, bao cấp kìm hãm sản xuất, đất nước rơi vào khủng hoảng kinh tế – xã hội, lạm phát rất cao, lại bị bao vây cấm vận. Đảng nhìn thẳng vào sai lầm chủ quan, nóng vội và đổi mới trước hết ở tư duy kinh tế."],["s33","Cho kinh tế tư nhân phát triển có trái với định hướng xã hội chủ nghĩa không?","Không. Nhiều thành phần kinh tế giúp giải phóng sức sản xuất. Định hướng được giữ bằng vai trò chủ đạo của kinh tế nhà nước, quản lý của Nhà nước pháp quyền, sự lãnh đạo của Đảng và mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh."],["s34","Vì sao đối ngoại phải vừa hợp tác, vừa đấu tranh?","Trong quan hệ quốc tế, mỗi nước đều có mặt trùng lợi ích và mặt khác biệt với ta. Chỉ hợp tác thì dễ mất cảnh giác, chỉ đấu tranh thì dễ bị cô lập. Kết hợp cả hai để giữ hòa bình mà vẫn bảo vệ được độc lập, chủ quyền."],["s32","Điểm chung của mọi thắng lợi từ năm 1930 đến nay là gì?","Có đường lối đúng của Đảng, phát huy đại đoàn kết toàn dân tộc, kết hợp sức mạnh dân tộc với sức mạnh thời đại. Ba ý này dùng được cho cả phần phân tích lẫn phần bài học của các câu tự luận."]],"chains":{"1":[["Các phong trào yêu nước cũ thất bại","Trước 1920","Thiếu đường lối đúng, nên phải tìm con đường khác."],["Nguyễn Ái Quốc chọn con đường cách mạng vô sản","1920","Muốn có đảng phải chuẩn bị trước về tư tưởng, chính trị và tổ chức."],["Truyền bá lý luận, lập Hội Việt Nam Cách mạng Thanh niên","1921–1927","Phong trào công nhân và yêu nước lớn mạnh, vượt quá khả năng lãnh đạo của Hội."],["Ba tổ chức cộng sản ra đời","1929","Ba tổ chức hoạt động riêng rẽ, có nguy cơ chia rẽ, nên phải hợp nhất."],["Đảng thành lập, có Cương lĩnh đầu tiên","Đầu 1930","Có đảng lãnh đạo, phong trào bùng lên thành cao trào rồi bị khủng bố dữ dội."],["Cao trào 1930–1931, khôi phục tổ chức, Đại hội I","1930–1935","Tổ chức đã dựng lại, tình hình ở Pháp và thế giới mở ra cơ hội đấu tranh công khai."],["Cuộc vận động dân chủ","1936–1939","Chiến tranh thế giới bùng nổ, mâu thuẫn dân tộc trở nên gay gắt nhất."],["Chuyển hướng: giải phóng dân tộc lên hàng đầu, chuẩn bị khởi nghĩa","1939–1941","Lực lượng sẵn sàng, chỉ còn chờ thời cơ. Tháng 8-1945, Nhật đầu hàng."],["Cách mạng Tháng Tám thành công","8-1945",""]],"2":[["Có chính quyền nhưng đói, dốt và ngoại xâm cùng lúc","9-1945","Chưa đủ sức đánh mọi kẻ thù, nên tập trung vào Pháp và tìm cách kéo dài hòa hoãn."],["Hiệp định Sơ bộ, Tạm ước","1946","Ta càng nhân nhượng, Pháp càng lấn tới."],["Toàn quốc kháng chiến","19-12-1946","Địch mạnh, ta yếu, nên phải đánh toàn dân, toàn diện, lâu dài, dựa vào sức mình."],["Đại hội II, Đảng ra công khai","2-1951","Lực lượng trưởng thành, đủ sức đánh trận quyết định."],["Điện Biên Phủ, Hiệp định Giơnevơ","1954","Miền Bắc được giải phóng nhưng đất nước tạm chia cắt, mỗi miền một nhiệm vụ."],["Miền Bắc phục hồi, miền Nam Đồng khởi","1954–1960","Cách mạng chuyển sang thế tiến công, miền Nam cần mặt trận và quân đội của mình."],["Lập Mặt trận, Quân giải phóng, đánh bại Chiến tranh đặc biệt","1960–1965","Quân đội Sài Gòn không trụ nổi, Mỹ đưa quân viễn chinh vào trực tiếp tham chiến."],["Tổng tiến công Mậu Thân","1968","Mỹ lung lay ý chí, phải đàm phán, nhưng vẫn muốn ép ta bằng sức mạnh quân sự."],["“Điện Biên Phủ trên không”, Hiệp định Paris","1972–1973","Mỹ rút quân, so sánh lực lượng nghiêng hẳn về phía ta."],["Đại thắng mùa Xuân, thống nhất đất nước","1975",""]],"3":[["Thống nhất đất nước về mặt nhà nước","1975–1976","Cả nước cùng đi lên chủ nghĩa xã hội, cần một đường lối chung."],["Đại hội IV và V","1976–1982","Cơ chế bao cấp và chủ trương nóng vội làm sản xuất trì trệ, đời sống khó khăn."],["Khủng hoảng kinh tế – xã hội","Đầu những năm 1980","Muốn thoát khủng hoảng phải đổi mới, trước hết là tư duy kinh tế."],["Đại hội VI khởi xướng đổi mới","1986","Đổi mới cần một cương lĩnh định hướng cho cả thời kỳ quá độ."],["Đại hội VII thông qua Cương lĩnh","1991","Kinh tế nhiều thành phần phát triển, cần làm rõ mô hình và mở cửa."],["Kinh tế thị trường định hướng xã hội chủ nghĩa, hội nhập","2001–2006","Hai mươi năm thực tiễn cho phép bổ sung lý luận."],["Đại hội XI: Cương lĩnh bổ sung, ba đột phá chiến lược","2011","Hội nhập càng sâu càng phải giữ lợi ích quốc gia và chăm lo con người."],["Đại hội XII: lợi ích quốc gia là tối cao, hội nhập kinh tế là trọng tâm","2016",""]]},"groups":[{"t":"Cương lĩnh hay Luận cương?","o":["Cương lĩnh đầu tiên","Luận cương 10-1930"],"qs":[7,10,11,18],"tip":"Cương lĩnh: Nguyễn Ái Quốc, dân tộc, đoàn kết rộng. Luận cương: Trần Phú, giai cấp, ruộng đất.","c":[["Nguyễn Ái Quốc soạn thảo",0],["Trần Phú soạn thảo",1],["Đặt giải phóng dân tộc lên hàng đầu",0],["Nhấn mạnh đấu tranh giai cấp và cách mạng ruộng đất",1],["Thông qua tại Hội nghị thành lập Đảng",0],["Thông qua tại Hội nghị Trung ương lần thứ nhất",1],["Gọi sự lãnh đạo của Đảng là “điều kiện cốt yếu”",1]]},{"t":"Trần Phú, Lê Hồng Phong hay Hà Huy Tập?","o":["Trần Phú","Lê Hồng Phong","Hà Huy Tập"],"qs":[5,8,17],"tip":"Phú – Phong – Tập theo thứ tự 1930, 1935, 1936.","c":[["Tổng Bí thư đầu tiên của Đảng",0],["Được bầu tại Đại hội I ở Ma Cao",1],["Soạn Luận cương chính trị",0],["Làm Tổng Bí thư từ năm 1936",2],["Được bầu tại Hội nghị Trung ương lần thứ nhất",0]]},{"t":"Chuẩn bị về mặt nào?","o":["Tư tưởng","Chính trị","Tổ chức"],"qs":[16,19],"tip":"Báo là tư tưởng, sách Đường Kách mệnh là chính trị, Hội là tổ chức.","c":[["Tham gia sáng lập báo Le Paria",0],["Bản án chế độ thực dân Pháp",0],["Các bài giảng in thành Đường Kách mệnh",1],["Lập Hội Việt Nam Cách mạng Thanh niên",2]]},{"t":"Tháng 12-1946: văn kiện nào, ngày nào?","o":["12-12-1946","19-12-1946","Năm 1947"],"qs":[22,23],"tip":"Chỉ thị trước, Lời kêu gọi sau đúng một tuần, tác phẩm sang năm 1947.","c":[["Chỉ thị Toàn dân kháng chiến",0],["Lời kêu gọi Toàn quốc kháng chiến",1],["Kháng chiến nhất định thắng lợi",2],["Văn kiện do Hồ Chí Minh viết",1],["Tác phẩm của Trường Chinh",2]]},{"t":"Đảng đổi tên khi nào?","o":["10-1930","2-1951","12-1976"],"qs":[36,57],"tip":"10-1930 là Đông Dương, Đại hội II là Lao động, Đại hội IV là Cộng sản Việt Nam.","c":[["Đổi tên thành Đảng Cộng sản Đông Dương",0],["Lấy tên Đảng Lao động Việt Nam",1],["Đổi tên thành Đảng Cộng sản Việt Nam",2],["Đại hội II",1],["Đại hội IV",2]]},{"t":"Đại hội II hay Đại hội III?","o":["Đại hội II","Đại hội III"],"qs":[30,36,73,78],"tip":"II: Tuyên Quang, ra công khai. III: Hà Nội, hai miền hai chiến lược, 3 – 6 – 9.","c":[["Họp tháng 9-1960",1],["Họp tại Tuyên Quang",0],["Đưa Đảng ra hoạt động công khai",0],["“Nam Bắc nhất định sum họp một nhà”",1],["Hai chiến lược cách mạng ở hai miền",1],["Bầu Trường Chinh làm Tổng Bí thư",0],["Bầu Lê Duẩn làm Bí thư thứ nhất",1]]},{"t":"Ai đứng đầu?","o":["Hồ Chí Minh","Nguyễn Văn Tố","Phạm Văn Đồng","Nguyễn Hữu Thọ"],"qs":[14,25,29,76],"tip":"Ủy ban giải phóng: Hồ Chí Minh. Thường trực Quốc hội: Tố. Giơnevơ: Đồng. Mặt trận miền Nam: Thọ.","c":[["Ủy ban Dân tộc giải phóng Việt Nam, 8-1945",0],["Ban Thường trực Quốc hội, 3-1946",1],["Đoàn Việt Nam tại Hội nghị Giơnevơ, 1954",2],["Mặt trận Dân tộc giải phóng miền Nam Việt Nam",3],["Chính phủ nước Cộng hòa Xã hội chủ nghĩa Việt Nam, 1976",2]]},{"t":"Mậu Thân hay “Điện Biên Phủ trên không”?","o":["Mậu Thân 1968","“Điện Biên Phủ trên không” 1972"],"qs":[31,32,38,40],"tip":"Mậu Thân mở đàm phán, “trên không” ép ký.","c":[["Buộc Mỹ ngồi vào bàn đàm phán",0],["Buộc Mỹ ký Hiệp định Paris",1],["Đánh bại cuộc tập kích bằng B52",1],["Diễn ra đúng dịp Tết",0],["Kéo dài 12 ngày đêm",1]]},{"t":"Các mốc mùa Xuân 1975","o":["Phước Long","Tây Nguyên","Chiến dịch Hồ Chí Minh"],"qs":[33,34,35,39],"tip":"Phước Long thăm dò (tháng 1), Tây Nguyên mở đầu (tháng 3), Hồ Chí Minh kết thúc (tháng 4).","c":[["Được xem là đòn trinh sát chiến lược",0],["Mở đầu cuộc Tổng tiến công",1],["Có trận then chốt Buôn Ma Thuột",1],["Bắt đầu ngày 26-4-1975",2],["Kết thúc ngày 30-4-1975",2],["Thắng lợi dẫn tới quyết tâm giải phóng miền Nam trong năm 1975",1]]},{"t":"Đại hội IV, V hay VI?","o":["Đại hội IV","Đại hội V","Đại hội VI"],"qs":[42,43,57,58],"tip":"IV: thống nhất và đổi tên Đảng. V: vừa xây vừa bảo vệ. VI: đổi mới, năm 86.","c":[["Đại hội toàn thắng của sự nghiệp giải phóng dân tộc",0],["Nêu hai nhiệm vụ chiến lược: xây dựng và bảo vệ Tổ quốc",1],["Khởi xướng đổi mới toàn diện",2],["Đổi tên thành Đảng Cộng sản Việt Nam",0],["Họp tháng 3-1982",1],["Ba chương trình kinh tế lớn",2]]},{"t":"Đại hội VII, X, XI hay XII?","o":["VII","X","XI","XII"],"qs":[44,49,53,55,59],"tip":"VII: Cương lĩnh 1991. X: đảng viên xắn tay làm kinh tế. XI: bổ sung Cương lĩnh, ba đột phá. XII: lợi ích tối cao, hội nhập kinh tế.","c":[["Thông qua Cương lĩnh lần đầu cho thời kỳ quá độ",0],["Cho phép đảng viên làm kinh tế tư nhân",1],["Ba đột phá chiến lược",2],["Cương lĩnh bổ sung, phát triển",2],["Lợi ích tối cao của quốc gia – dân tộc",3],["Hội nhập kinh tế là trọng tâm",3],["Họp năm 2006",1]]},{"t":"Hội nghị Trung ương nào?","o":["Trung ương 8 khóa XI","Trung ương 9 khóa XI","Trung ương 5 khóa XII"],"qs":[45,46,47,48,52],"tip":"8 là bảo vệ Tổ quốc, 9 là văn hóa, con người, 5 khóa XII là kinh tế tư nhân.","c":[["Xây dựng con người có nhân cách, lối sống tốt đẹp",1],["Chiến lược bảo vệ Tổ quốc trong tình hình mới",0],["Kinh tế tư nhân là một động lực quan trọng",2],["Vừa hợp tác, vừa đấu tranh",0],["Vai trò nền tảng của trí thức trong phát triển văn hóa",1]]}],"core":[{"t":"Hội nghị thành lập Đảng","ch":1,"qs":[4,5,6,62],"p":["Năm 1929 có ba tổ chức: ==Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng, Đông Dương Cộng sản Liên đoàn==.","Hội nghị họp ==từ 6-1 đến 7-2-1930 tại Cửu Long (Hồng Kông)==, ==Nguyễn Ái Quốc== chủ trì. Dự họp có ==2 đại biểu Đông Dương Cộng sản Đảng, 2 đại biểu An Nam Cộng sản Đảng==.","Ngày thành lập Đảng: ==3-2-1930==."]},{"t":"Cương lĩnh đầu tiên","ch":1,"qs":[7,20,63,64],"p":["Con đường: ==tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản==.","Nhiệm vụ: ==đánh đổ đế quốc Pháp và phong kiến, nước Nam hoàn toàn độc lập==.","Lực lượng: ==công nhân, nông dân là cơ bản, công nhân lãnh đạo==, đoàn kết mọi lực lượng yêu nước.","Ý nghĩa: chấm dứt ==khủng hoảng về đường lối cứu nước==."]},{"t":"Trần Phú, Luận cương, Đại hội I","ch":1,"qs":[8,10,11,17,18,66],"p":["==Trần Phú== soạn Luận cương 10-1930 và là Tổng Bí thư đầu tiên.","Luận cương coi sự lãnh đạo của Đảng là ==điều kiện cốt yếu== cho thắng lợi của cách mạng.","Đại hội I (3-1935) họp ở ==Ma Cao==."]},{"t":"Đảng từ đâu mà ra","ch":1,"qs":[9,16,19,65],"p":["Đảng = ==chủ nghĩa Mác – Lênin + phong trào công nhân + phong trào yêu nước==.","Tổ chức tiền thân: ==Hội Việt Nam Cách mạng Thanh niên==. Viết báo Le Paria là chuẩn bị ==về tư tưởng==.","Phong trào công nhân hoàn toàn tự giác từ ==năm 1930, khi Đảng ra đời==."]},{"t":"Cách mạng Tháng Tám","ch":1,"qs":[13,14,15,67,70],"p":["Nhiệm vụ trung tâm 1939–1945: ==chuẩn bị khởi nghĩa vũ trang==. Việt Nam Tuyên truyền giải phóng quân: ==22-12-1944==.","16-8-1945, Quốc dân Đại hội Tân Trào: ==tán thành Tổng khởi nghĩa; đặt tên nước, quốc kỳ, quốc ca; lập Ủy ban dân tộc giải phóng== do ==Hồ Chí Minh== làm Chủ tịch.","Tuyên ngôn 2-9-1945: ==nước Việt Nam Dân chủ Cộng hòa ra đời==, khẳng định ==quyền độc lập, tự do và ý chí bảo vệ== nền độc lập."]},{"t":"Ba thứ giặc, một kẻ thù chính","ch":2,"qs":[21,24,71,72],"p":["3-9-1945, diệt ba giặc: ==giặc đói, giặc dốt, giặc ngoại xâm==. Về văn hóa: ==chống nạn mù chữ, giáo dục lại tinh thần nhân dân==.","Chỉ thị Kháng chiến, kiến quốc (25-11-1945): kẻ thù chính là ==thực dân Pháp xâm lược==.","Bốn nhiệm vụ: ==củng cố chính quyền; chống Pháp; bài trừ nội phản; cải thiện đời sống==."]},{"t":"Đường lối chống Pháp","ch":2,"qs":[22,23,26,74,77],"p":["Ba văn kiện: ==Toàn dân kháng chiến (12-12-1946), Lời kêu gọi toàn quốc kháng chiến (19-12-1946), Kháng chiến nhất định thắng lợi (1947)==.","Phương châm: ==toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính==. Toàn dân là đem ==sức dân, tài dân, lực dân==, động viên mọi người tham gia.","Ba thứ quân: ==bộ đội chủ lực, bộ đội địa phương, dân quân du kích==."]},{"t":"Đại hội II và Đại hội III","ch":2,"qs":[30,36,73,78],"p":["Đại hội II: ==11 đến 19-2-1951==, xã ==Vinh Quang, Chiêm Hóa, Tuyên Quang==.","Đại hội III: ==tháng 9-1960==, Hà Nội. Triển vọng: ==thắng lợi cuối cùng nhất định thuộc về ta, Nam Bắc nhất định sum họp một nhà==."]},{"t":"Bước ngoặt năm 1954","ch":2,"qs":[27,28,75,76],"p":["Trưởng đoàn ở Giơnevơ: ==Phạm Văn Đồng==. Ý nghĩa: mở ra ==trang sử mới==, mở đường cho ==ba nước Đông Dương giành độc lập, thống nhất==.","Miền Bắc, trước mắt: ==hàn gắn vết thương chiến tranh, phục hồi kinh tế quốc dân==.","Miền Nam: ==đấu tranh đòi thi hành Hiệp định; chuyển hướng công tác; tập hợp mọi lực lượng==."]},{"t":"Miền Nam vùng lên","ch":2,"qs":[29,37,79],"p":["==Phong trào Đồng khởi== là bước ngoặt, chuyển từ giữ gìn lực lượng sang ==tiến công==.","20-12-1960, lập Mặt trận Dân tộc giải phóng, Chủ tịch là ==Nguyễn Hữu Thọ==. 15-2-1961, có ==Quân giải phóng miền Nam Việt Nam==."]},{"t":"Mậu Thân, B52, Paris","ch":2,"qs":[31,32,38,40],"p":["Tổng tiến công Mậu Thân, ==đêm 30 rạng 31-1-1968==, buộc Mỹ ==chấp nhận đàm phán==.","“Điện Biên Phủ trên không”: ==18 đến 30-12-1972==. Ký Hiệp định Paris: ==27-1-1973==."]},{"t":"Mùa Xuân 1975","ch":2,"qs":[33,34,35,39,80],"p":["Mở đầu ngày ==10-3== bằng ==Chiến dịch Tây Nguyên==. Ngày ==18-3==, sau chiến thắng Buôn Ma Thuột và Tây Nguyên, Bộ Chính trị quyết tâm giải phóng miền Nam trong năm 1975.","Chiến dịch Hồ Chí Minh: ==26-4 đến 30-4-1975==. Cả cuộc tổng tiến công: ==55 ngày đêm==."]},{"t":"Thống nhất và Đại hội IV, V, VI","ch":3,"qs":[41,42,43,56,57,58],"p":["Hội nghị Trung ương ==24== (8-1975) chủ trương thống nhất. Quốc hội năm 1976: ==đặt tên nước; đổi tên Sài Gòn thành Thành phố Hồ Chí Minh; bầu lãnh đạo Nhà nước==.","Đại hội ==IV (12-1976)==: toàn thắng, đổi tên thành ==Đảng Cộng sản Việt Nam==.","Đại hội ==V== (1982): hai nhiệm vụ chiến lược, ==xây dựng và bảo vệ Tổ quốc==. Đại hội ==VI (1986)==: ==đổi mới==."]},{"t":"Cương lĩnh thời đổi mới","ch":3,"qs":[59,84,85,86],"p":["Đại hội ==VII (1991)==: Cương lĩnh xây dựng đất nước trong thời kỳ quá độ. Đại hội ==XI (2011)==: bổ sung, phát triển.","Hai đặc trưng thêm năm 2011: ==dân giàu, nước mạnh, dân chủ, công bằng, văn minh== và ==Nhà nước pháp quyền xã hội chủ nghĩa==.","Mục tiêu tổng quát của đổi mới: ==xây dựng thành công chủ nghĩa xã hội và bảo vệ vững chắc Tổ quốc==."]},{"t":"Kinh tế thị trường định hướng xã hội chủ nghĩa","ch":3,"qs":[44,51,52,60,81,87],"p":["Mục tiêu: ==dân giàu, nước mạnh, dân chủ, công bằng, văn minh==. Câu này đúng cho nhiều câu hỏi khác nhau.","Bốn thành phần: kinh tế ==nhà nước, tập thể, tư nhân, có vốn đầu tư nước ngoài==.","Đảng viên được làm kinh tế tư nhân: Đại hội ==X==. Kinh tế tư nhân là ==một động lực quan trọng của nền kinh tế==."]},{"t":"Công nghiệp hóa, hiện đại hóa","ch":3,"qs":[49,50,82,88],"p":["Động lực: ==khoa học, công nghệ, tri thức và nguồn nhân lực chất lượng cao==.","Ba đột phá (Đại hội XI): ==thể chế kinh tế thị trường, nguồn nhân lực, kết cấu hạ tầng==.","Năm yếu tố tăng trưởng: ==vốn; khoa học và công nghệ; con người; cơ cấu kinh tế; thể chế chính trị và quản lý nhà nước==. ==Con người== quyết định."]},{"t":"Đối ngoại và hội nhập","ch":3,"qs":[48,53,55,83,89],"p":["Nguyên tắc: nắm vững hai mặt ==hợp tác và đấu tranh==.","Đối tác: ai ==tôn trọng độc lập, chủ quyền==, quan hệ ==hữu nghị, hợp tác, bình đẳng, cùng có lợi==.","Đại hội ==XII==: bảo đảm lợi ích tối cao của quốc gia – dân tộc; hội nhập ==kinh tế là trọng tâm==, các lĩnh vực khác ==tạo thuận lợi== cho hội nhập kinh tế."]},{"t":"Môn học này là gì","ch":1,"qs":[1,2,3,61],"p":["Đối tượng: ==sự ra đời, phát triển và hoạt động lãnh đạo của Đảng==.","Ba chức năng: ==nhận thức; giáo dục; dự báo và phê phán==. Bốn phương pháp: ==lịch sử; logic; tổng kết thực tiễn lịch sử; so sánh==.","Nhiệm vụ: ==trình bày Cương lĩnh, đường lối; tái hiện tiến trình lịch sử; tổng kết lịch sử của Đảng==."]},{"t":"Khung của 5 câu tự luận","ch":0,"qs":[91,92,93,94,95],"p":["Câu 91, ý nghĩa Cách mạng Tháng Tám: ==Nước – Dân – Thế giới – Lý luận==.","Câu 92, Đảng lãnh đạo chống Mỹ: ==Đường lối – Đoàn kết – Hình thức đấu tranh – Thời đại – Vai trò quyết định==.","Câu 93, đối ngoại: ==Độc lập – Đa dạng – Hội nhập – Thời đại – Vị thế==.","Câu 94, đổi mới: ==Tư duy – Kinh tế – Đối ngoại – Nhà nước – Đảng==. Bài học: ==Mục tiêu – Thực tiễn – Dân – Thời đại – Đảng==.","Câu 95, thành tựu: ==Kinh tế – Chính trị – Văn hóa – Xây dựng Đảng – Đối ngoại==.","Liên hệ bản thân: ==học tập, rèn luyện; giữ bản sắc, chủ quyền; góp sức xây dựng đất nước==."]}],"coreStat":18}</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=(s,r=document)=>r.querySelector(s), app=$('#app');
+const Q=new Map(D.bank.map(q=>[q.id,q]));
+const MC=D.bank.filter(q=>q.part===1), SH=D.bank.filter(q=>q.part===2), ES=D.bank.filter(q=>q.part===3);
+const LESSON={};D.lessons.forEach(l=>[...l.qs,...(l.es||[])].forEach(i=>LESSON[i]=l));
+const L='ABCD', PAGE=document.title;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\d+[-–]\d+(?:-\d+)?/g,'<span class="nb">$&</span>');
+const plain=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${s/60|0}:${String(s%60).padStart(2,'0')}`};
+
+/* ---------- lưu tiến độ ---------- */
+const KEY='on-tap-lsd-v1';
+const blank=()=>({v:2,c:{},note:{},nd:{d:0,n:0,k:0},day:null,xd:0,exam:'',style:'full',ses:null,theme:'',cfg:{ch:[1,2,3],pool:'all',n:'20',mode:'luyen',min:'',sq:true,so:true}});
+let st=blank(), canSave=true, old=null;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){if(s.v===2)st={...st,...s,cfg:{...st.cfg,...s.cfg}};else{old=s;st={...st,theme:s.theme||'',ses:s.ses||null,cfg:{...st.cfg,...s.cfg}}}}}catch(e){}
+function migrate(){
+  if(!old)return;
+  for(const [i,m] of Object.entries(old.mc||{}))if(Q.has(+i))review(i,m.last?3:1);
+  for(const [i,g] of Object.entries(old.sh||{}))if(Q.has(+i))review(i,g==='ok'?3:1);
+  for(const [i,g] of Object.entries(old.es||{}))if(g&&Q.has(+i))review(i,3);
+  st.nd={d:0,n:0,k:0};old=null;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){if(canSave){canSave=false;$('#nosave').hidden=false}}}
+
+/* ---------- hộp thoại hỏi lại ---------- */
+function ask(msg,yes){return new Promise(r=>{const d=$('#ask');$('p',d).textContent=msg;$('[value=yes]',d).textContent=yes;d.returnValue='';d.onclose=()=>r(d.returnValue==='yes');d.showModal()})}
+
+/* ---------- giao diện sáng, tối ---------- */
+const sysDark=matchMedia('(prefers-color-scheme:dark)');
+function theme(){const t=st.theme||(sysDark.matches?'dark':'light');document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'Nền sáng':'Nền tối'}
+sysDark.addEventListener('change',theme);
+
+/* ---------- mảnh dùng chung ---------- */
+const stateOf=q=>lv(st.c[q.id]);
+const cell=id=>{const c=st.c[id],s=lv(c),t=`Câu ${id}, ${lvName[s]}${c?', '+dueText(c):''}`;return `<button class="cell ${s}" data-do="open" data-id="${id}" title="${esc(t)}" aria-label="${t}">${id}</button>`};
+const wrongIds=()=>MC.filter(q=>stateOf(q)==='no').map(q=>q.id);
+
+/* ---------- 2. học ---------- */
+let ui={min:20,cloze:false,ch:1,tlch:0,hide:false,shown:new Set(),find:'',fch:0};
+const SUB=[['hoc','Tóm tắt'],['hieu-sau','Hiểu sâu'],['de-nham','Dễ nhầm'],['moc','Mốc thời gian'],['dai-hoi','Các kỳ Đại hội'],['dap-an','Tra đáp án']];
+const sub=k=>`<nav class="sub" aria-label="Mục học">${SUB.map(([h,t])=>`<a class="chipb" href="#${h}" ${h===k?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
+const chs=(v,act,all)=>`<div class="chips" role="group" aria-label="Chọn chương">${(all?[0,1,2,3]:[1,2,3]).map(c=>`<button class="chipb" data-do="${act}" data-v="${c}" aria-pressed="${c===v}">${c?'Chương '+c:'Tất cả'}</button>`).join('')}</div>`;
+const tbl=(h,r,cap)=>`<div class="tw"><table class="stack">${cap?`<caption>${esc(cap)}</caption>`:''}<thead><tr>${h.map(x=>`<th scope="col">${esc(x)||'<span class="sr">Nội dung</span>'}</th>`).join('')}</tr></thead><tbody>${r.map(row=>`<tr>${row.map((x,i)=>i?`<td data-h="${esc(h[i])}">${md(x)}</td>`:`<th scope="row">${md(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const hide=h=>ui.cloze?mask(h):h;
+const mask=h=>h.replace(/<mark>(.*?)<\/mark>/g,(m,t)=>`<button class="cloze" data-do="cloze" data-t="${esc(t)}" aria-label="Từ khóa đang che, bấm để xem">bấm để xem</button>`);
+function vLearn(){
+  const ls=D.lessons.filter(l=>l.ch===ui.ch),c=D.chapters[ui.ch];
+  return `${sub('hoc')}<div class="head"><h1 tabindex="-1">Chương ${ui.ch}. ${c.t}</h1><p class="muted">${c.y}</p>${chs(ui.ch,'ch')}<label class="chk"><input type="checkbox" data-in="cloze" ${ui.cloze?'checked':''}> Che từ khóa để tự nhớ</label></div>
+  <div class="learn"><nav class="toc" aria-label="Trong chương này">${ls.map(l=>`<a href="#hoc/${l.id}">${md(l.t)}</a>`).join('')}</nav><div>
+  ${ls.map(l=>{return `<section class="lesson" id="${l.id}"><h2 tabindex="-1">${md(l.t)}</h2><ul>${l.p.map(x=>`<li>${hide(md(x))}</li>`).join('')}</ul>${l.table?tbl(l.table.h,l.table.r,l.table.cap):''}
+  <div class="rel"><p class="small muted lab">Câu trong đề thuộc phần này</p><div class="set" role="group" aria-label="Câu trong đề thuộc phần này">${[...l.qs,...(l.es||[])].map(cell).join('')}</div><button class="btn" data-do="lesson" data-id="${l.id}">Luyện phần này</button></div></section>`}).join('')}
+  ${ui.ch<3?`<button class="btn" data-do="ch" data-v="${ui.ch+1}">Sang chương ${ui.ch+1}</button>`:''}</div></div>`;
+}
+function vTime(){
+  const r=D.timeline.map((x,i)=>({i,ch:x[0],d:x[1],t:x[2],q:x[3]||[]})).filter(x=>!ui.tlch||x.ch===ui.tlch);
+  return `${sub('moc')}<div class="head"><h1 tabindex="-1">Mốc thời gian</h1><p>Che ngày rồi tự nhớ lại, bấm vào ô để kiểm tra. Số câu bên cạnh là câu trong đề có hỏi đến mốc đó.</p></div>
+  <div class="tools">${chs(ui.tlch,'tlch',1)}<label class="chk"><input type="checkbox" data-in="hide" ${ui.hide?'checked':''}> Che ngày</label></div>
+  <ol class="tl">${r.map(x=>`<li>${ui.hide&&!ui.shown.has(x.i)?`<button class="hid" data-do="show" data-v="${x.i}">Hiện ngày</button>`:`<time class="num">${x.d}</time>`}<span>${esc(x.t)} ${x.q.length?`<span class="small muted">(câu ${x.q.join(', ')})</span>`:''}</span></li>`).join('')}</ol>`;
+}
+const vCongress=()=>`${sub('dai-hoi')}<div class="head"><h1 tabindex="-1">Các kỳ Đại hội</h1><p>Đề hỏi nhiều về “Đại hội lần thứ mấy”. Hãy nhớ dấu ấn riêng của từng kỳ.</p></div><div class="lesson">${tbl(['Đại hội','Thời gian','Nơi họp','Tổng Bí thư','Dấu ấn'],D.congress)}</div>`;
+function list(){
+  const k=plain(ui.find.trim()),n=k.match(/^(?:cau )?(\d+)$/);
+  const r=D.bank.filter(q=>(!ui.fch||q.ch===ui.fch||(!q.ch&&LESSON[q.id].ch===ui.fch))&&(!k||(n?q.id===+n[1]:plain(q.q+' '+(q.part===1?q.o.join(' '):q.part===2?q.a:'')).includes(k))));
+  return `<p class="small muted" style="margin-bottom:12px" role="status">${r.length?`${r.length} câu`:'Không có câu nào khớp. Thử từ khóa ngắn hơn, ví dụ “1960” hoặc “cương lĩnh”.'}</p>`+r.map(q=>`<div class="qa"><p><span class="qn">Câu ${q.id}.</span> ${esc(q.q)}</p>${q.part===1?`<p class="a"><b>${L[q.k]}.</b> ${esc(q.o[q.k])}${/^Tất cả/.test(q.o[q.k])?`<span class="small muted"><br>Gồm: ${q.o.slice(0,3).map(esc).join('; ')}.</span>`:''}</p>`:q.part===2?`<p class="a">${q.a.split('\n').map(esc).join('<br>')}</p>`:`<p class="a"><a href="#tu-luan/${q.id}">Xem dàn ý</a></p>`}</div>`).join('');
+}
+const vFind=()=>`${sub('dap-an')}<div class="head"><h1 tabindex="-1">Tra đáp án</h1><p>Chữ cái đáp án theo đúng thứ tự trong bộ đề gốc. Gõ không dấu cũng tìm được.</p></div>
+  <div class="tools"><input class="find" type="search" data-in="find" placeholder="Từ khóa hoặc số câu" aria-label="Tìm câu hỏi" value="${esc(ui.find)}">${chs(ui.fch,'fch',1)}</div><div id="list">${list()}</div>`;
+
+/* ---------- 3. trắc nghiệm ---------- */
+function pool(){const c=st.cfg;return MC.filter(q=>c.ch.includes(q.ch)&&(c.pool==='all'||(c.pool==='new'?!st.c[q.id]:stateOf(q)==='no'))).map(q=>q.id)}
+const takeN=()=>{const p=pool().length;return st.cfg.n==='all'?p:Math.min(+st.cfg.n,p)};
+function order(q,mix){const ix=[0,1,2,3];if(!mix)return ix;const last=ix.filter(i=>/^Tất cả/.test(q.o[i]));return [...shuffle(ix.filter(i=>!last.includes(i))),...last]}
+function start(ids,{mode='luyen',sq=true,so=st.cfg.so,at=0,min=0}={}){
+  ids=sq?shuffle(ids):ids;
+  st.ses={mode,i:at,items:ids.map(id=>({id,r:order(Q.get(id),so),p:null})),left:min*60,used:0,done:false};
+  save();if(location.hash==='#trac-nghiem')render();else location.hash='trac-nghiem';
+}
+async function begin(ids,o){
+  const s=st.ses;
+  if(s&&!s.done&&s.mode==='thi'&&s.items.some(i=>i.p!=null)&&!await ask('Bạn đang có bài thi thử làm dở. Bắt đầu lượt mới sẽ bỏ bài đó.','Bỏ bài cũ'))return;
+  start(ids,o);
+}
+function vSetup(){
+  const c=st.cfg,p=pool().length,n=takeN(),mins=c.min||n;
+  const radio=(name,v,t)=>`<label class="chip"><input type="radio" name="${name}" value="${v}" data-in="cfg" ${c[name]===v?'checked':''}><span>${t}</span></label>`;
+  return `<div class="head"><h1 tabindex="-1">Làm trắc nghiệm</h1></div><form class="setup" data-form="quiz">
+  <fieldset><legend>Cách làm</legend><div class="opt2">${radio('mode','luyen','<b>Luyện tập</b><small>Chấm ngay từng câu, có giải thích</small>')}${radio('mode','thi','<b>Thi thử</b><small>Tính giờ, nộp bài mới chấm điểm</small>')}</div></fieldset>
+  <fieldset><legend>Chương</legend><div class="chips">${[1,2,3].map(x=>`<label class="chip"><input type="checkbox" name="ch" value="${x}" data-in="cfg" ${c.ch.includes(x)?'checked':''}><span>Chương ${x}</span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>Lấy câu từ</legend><div class="chips">${radio('pool','all','Tất cả')}${radio('pool','new','Chưa làm')}${radio('pool','bad','Đã làm sai')}</div></fieldset>
+  <fieldset><legend>Số câu</legend><div class="chips">${radio('n','10','10')}${radio('n','20','20')}${radio('n','40','40')}${radio('n','all','Hết')}</div></fieldset>
+  ${c.mode==='thi'?`<fieldset><legend>Thời gian</legend><label class="row"><input class="mins num" type="number" min="1" max="180" name="min" data-in="cfg" value="${mins}"> phút</label></fieldset>`:''}
+  <fieldset><legend>Trộn đề</legend><label class="chk"><input type="checkbox" name="sq" data-in="cfg" ${c.sq?'checked':''}> Đảo thứ tự câu hỏi</label><label class="chk"><input type="checkbox" name="so" data-in="cfg" ${c.so?'checked':''}> Đảo thứ tự phương án A, B, C, D</label></fieldset>
+  <div class="row" style="padding-top:20px"><button class="btn main" ${n?'':'disabled'}>${c.mode==='thi'?'Bắt đầu thi':'Bắt đầu'} ${n?`${n} câu`:''}</button>${p?'':`<span class="muted">${!c.ch.length?'Chọn ít nhất một chương.':c.pool==='bad'?'Không có câu sai nào trong các chương này.':'Bạn đã làm hết các câu trong các chương này.'}</span>`}</div><p class="small muted keys">Trên máy tính: bấm A, B, C, D để chọn, Enter hoặc → để sang câu tiếp.</p></form>`;
+}
+const ring='<path d="M27 5C18 1 5 5 4 17S13 35 22 34 36 25 35 16 25 2 13 5"/>', cross='<path d="M7 6 31 31"/><path d="M31 5 7 32"/>';
+let fresh=false;
+const opsHtml=(q,r,p,lock,a='pick')=>`<ol class="ops">${r.map((o,k)=>{const me=p===o,g=lock&&o===q.k,w=lock&&me&&!g;return `<li><button class="op ${lock?'locked':''} ${g?'right':''} ${w?'wrong':''}" data-do="${a}" data-v="${o}" aria-pressed="${me}" ${lock?'aria-disabled="true"':''}><span class="l">${L[k]}.${me||g?`<svg viewBox="0 0 38 37" aria-hidden="true" class="${fresh?'fresh':''}">${w?cross:ring}</svg>`:''}</span><span>${esc(q.o[o])}${g?`<span class="tag">Đáp án đúng</span>`:w?'<span class="tag">Bạn chọn</span>':''}</span></button></li>`}).join('')}</ol>`;
+const good=it=>it.p===Q.get(it.id).k;
+function ans(s,res){
+  const n=s.items.length,cols=n<=10?1:n<=40?2:3,lock=s.mode==='luyen'||res,done=s.items.filter(i=>i.p!=null).length;
+  return `<details class="ans" ${matchMedia('(min-width:960px)').matches?'open':''}><summary>Phiếu trả lời · ${done}/${n}</summary><div class="bub" style="--r:${Math.ceil(n/cols)};--rm:${Math.ceil(n/Math.min(cols,2))}">${s.items.map((it,i)=>{const q=Q.get(it.id);return `<button class="${it.f&&!res?'flag':''}" data-do="${res?'jump':'go'}" data-v="${i}" ${!res&&i===s.i?'aria-current="true"':''} aria-label="Câu ${i+1}, ${it.p==null?'chưa chọn':'đã chọn '+L[it.r.indexOf(it.p)]}${it.f?', cần xem lại':''}"><span class="n">${i+1}</span>${it.r.map((o,k)=>`<i class="${(lock&&it.p!=null&&o===q.k)?'g':(res&&s.mode==='thi'&&o===q.k)?'m':o===it.p?(lock?'x':'p'):''}" aria-hidden="true">${L[k]}</i>`).join('')}</button>`}).join('')}</div></details>`;
+}
+function vRun(){
+  const s=st.ses,it=s.items[s.i],q=Q.get(it.id),n=s.items.length,thi=s.mode==='thi',lock=!thi&&it.p!=null,last=s.i===n-1;
+  const left=s.items.filter(x=>x.p==null).length;
+  const h=`<div class="bar"><h1 class="num">Câu ${s.i+1}/${n}</h1>${thi?`<span class="clock num ${s.left<60?'low':''}" id="clock" role="timer">${mmss(s.left)}</span>`:`<span class="muted">Đúng ${s.items.filter(x=>x.p!=null&&good(x)).length}/${n-left}</span>`}<button class="link" data-do="finish">${thi?'Nộp bài':'Kết thúc lượt'}</button></div>
+  <div class="paper"><p class="meta">Chương ${q.ch} · câu ${q.id} trong bộ đề</p><p class="q" id="q" tabindex="-1">${esc(q.q)}</p>
+  ${opsHtml(q,it.r,it.p,lock)}
+  <div aria-live="polite">${lock?`<div class="why"><p><b>${good(it)?'Đúng.':'Chưa đúng.'}</b> ${esc(q.why)}</p>${tipHtml(q.id)}<a class="small" href="#hoc/${LESSON[q.id].id}">Đọc lại phần “${LESSON[q.id].t}”</a></div>`:''}</div></div>
+  <div class="act"><button class="btn" data-do="go" data-v="${s.i-1}" ${s.i?'':'disabled'}>Câu trước</button>${thi?`<button class="btn" data-do="flag" aria-pressed="${!!it.f}">${it.f?'Bỏ đánh dấu':'Đánh dấu'}</button>`:''}
+  ${last?`<button class="btn main sp" id="nx" data-do="finish">${thi?'Nộp bài':'Xem kết quả'}</button>`:`<button class="btn main sp" id="nx" data-do="go" data-v="${s.i+1}">Câu tiếp</button>`}</div>`;
+  return `<div class="run ${n===1?'single':''}"><div>${h}</div>${n>1?ans(s):''}</div>`;
+}
+function vResult(){
+  const s=st.ses,thi=s.mode==='thi',its=s.items.map((x,i)=>({...x,i})),cnt=thi?its:its.filter(x=>x.p!=null),ok=cnt.filter(good).length,bad=cnt.filter(x=>!good(x));
+  const pt=cnt.length?Math.round(ok/cnt.length*100)/10:0;
+  const by=[1,2,3].map(c=>{const g=cnt.filter(x=>Q.get(x.id).ch===c);return g.length?`Chương ${c}: ${g.filter(good).length}/${g.length}`:''}).filter(Boolean).join(' · ');
+  return `<div class="run"><div><div class="res"><h1 tabindex="-1">${thi?'Kết quả thi thử':'Kết quả luyện tập'}</h1>${cnt.length?`<p class="score num">${String(pt).replace('.',',')}<small>/10</small></p><p>Đúng <b>${ok}/${cnt.length}</b> câu${thi?`, làm trong ${mmss(s.used)}`:cnt.length<its.length?`, còn ${its.length-cnt.length} câu chưa làm`:''}.<br><span class="muted">${by}</span></p>`:'<p>Bạn chưa trả lời câu nào.</p>'}
+  <div class="row">${bad.length?`<button class="btn main" data-do="redoses">Làm lại ${bad.length} câu sai</button>`:''}<button class="btn ${bad.length?'':'main'}" data-do="newses">Làm lượt mới</button><a class="btn" href="#hom-nay">Về trang Hôm nay</a></div></div>
+  ${bad.length?`<h2 style="margin-bottom:12px">Các câu cần xem lại</h2>`:''}${bad.map(x=>{const q=Q.get(x.id);return `<div class="qa" id="r${x.i}" tabindex="-1"><p><span class="qn">Câu ${x.i+1}.</span> ${esc(q.q)}</p><div class="rv"><p class="x">${x.p==null?'Chưa trả lời':`Bạn chọn: ${esc(q.o[x.p])}`}</p><p class="g">Đáp án: ${esc(q.o[q.k])}</p><p class="small">${esc(q.why)} <a href="#hoc/${LESSON[q.id].id}">Đọc lại</a></p>${tipHtml(q.id)}</div></div>`}).join('')}</div>${ans(s,true)}</div>`;
+}
+const vQuiz=()=>!st.ses?vSetup():st.ses.done?vResult():vRun();
+const rec=it=>review(it.id,good(it)?3:1);
+async function finish(auto){
+  const s=st.ses;if(!s||s.done)return;
+  const left=s.items.filter(x=>x.p==null).length;
+  if(!auto&&s.mode==='thi'&&!await ask(left?`Còn ${left} câu chưa trả lời. Câu bỏ trống tính là sai.`:'Nộp bài và xem điểm?','Nộp bài'))return;
+  if(s.done)return;
+  if(s.mode==='thi')s.items.filter(x=>x.p!=null).forEach(rec);
+  s.done=true;save();
+  if(auto&&$('#ask').open)$('#ask').close();
+  if(location.hash==='#trac-nghiem')render();else if(auto)location.hash='trac-nghiem';
+}
+function pick(o){const s=st.ses,it=s.items[s.i];if(s.mode==='luyen'){if(it.p!=null)return;it.p=o;rec(it)}else it.p=it.p===o?null:o;save();fresh=true;draw();fresh=false;$('#nx').focus({preventScroll:true});const w=$('.why');if(w)w.scrollIntoView({block:'nearest'})}
+function go(i){const s=st.ses;if(i<0||i>=s.items.length)return;s.i=i;save();draw();$('#q').focus({preventScroll:true});if($('.bar').getBoundingClientRect().top<0||innerWidth<960)$('.bar').scrollIntoView({block:'start'})}
+let tick=Date.now(),sv=0;
+setInterval(()=>{const now=Date.now(),dt=(now-tick)/1000;tick=now;const s=st.ses;if(!s||s.done||s.mode!=='thi')return;s.left-=dt;s.used+=dt;if(s.left<=0){s.used+=s.left;s.left=0;finish(true);return}const c=$('#clock');if(c){c.textContent=mmss(s.left);c.classList.toggle('low',s.left<60)}if(++sv%5===0)save()},1000);
+
+/* ---------- 4. câu hỏi ngắn ---------- */
+let sch=0;
+const shortSet=()=>SH.filter(q=>!sch||q.ch===sch);
+function vShort(id){
+  const g=shortSet();
+  return `<div class="head"><h1 tabindex="-1">Câu hỏi ngắn</h1><p>Tự gõ câu trả lời, trang sẽ dò xem bạn còn thiếu ý nào. Câu mới được cho đọc trước rồi mới hỏi.</p>${chs(sch,'sch',1)}</div>
+  <div class="row" style="margin-bottom:24px"><button class="btn main" data-do="shortday">Luyện ${g.length} câu này</button>${g.some(q=>stateOf(q)==='no')?'<button class="btn" data-do="shortbad">Chỉ luyện câu đang quên</button>':''}</div>
+  ${g.map(q=>`<details class="es" id="q${q.id}" ${q.id===id?'open':''}><summary><span class="qn">Câu ${q.id}.</span> ${esc(q.q)} <span class="small muted">(${lvName[stateOf(q)]})</span></summary><div><p>${q.a.split('\n').map(esc).join('<br>')}</p>${explain(q)}<button class="btn" style="margin-top:14px" data-do="one" data-id="${q.id}">Tự kiểm tra câu này</button></div></details>`).join('')}`;
+}
+
+/* ---------- 5. tự luận ---------- */
+const seen=new Set();
+function vEssay(id){
+  return `<div class="head"><h1 tabindex="-1">Tự luận</h1><p>Nhớ lại từng ý trước khi bấm mở. Phần liên hệ của câu 91, 92, 93 và 95 đều xoay quanh ba việc: học tập, rèn luyện; giữ gìn truyền thống, bản sắc và chủ quyền; góp sức xây dựng đất nước.</p></div>`+ES.map(q=>{let k=0;return `<details class="es" id="e${q.id}" data-es="${q.id}" ${q.id===id?'open':''}><summary><span class="qn">Câu ${q.id}.</span> ${esc(q.q)} <span class="small muted">(${lvName[stateOf(q)]})</span></summary><div>${essay(q)}</div></details>`}).join('');
+}
+function essay(q){let k=0;return q.s.map((s,i)=>`<h3>${esc(s.h)}</h3><p class="fr">Khung nhớ: <mark>${esc(D.cues[q.id][i][0])}</mark></p><ol>${s.p.map((p,j)=>{const key=q.id+'-'+k++,m=p.t.match(/^([^:]{4,90}):/);return `<li>${seen.has(key)?`<div class="pt" id="p${key}" tabindex="-1">${m?`<b>${esc(m[0])}</b>${esc(p.t.slice(m[0].length))}`:esc(p.t)}${p.u.length?`<ul>${p.u.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:''}</div>`:`<button class="cue" data-do="cue" data-v="${key}"><span>${esc(D.cues[q.id][i][1][j]||m[1])}</span><span class="small muted">Xem</span></button>`}</li>`}).join('')}</ol>`).join('')+`<div class="row" style="margin-top:20px"><button class="btn" data-do="eall" data-id="${q.id}">Hiện tất cả</button><button class="btn" data-do="enone" data-id="${q.id}">Che lại</button><button class="btn main" data-do="one" data-id="${q.id}">Viết thử và tự chấm</button></div>`}
+const redraw=id=>{$(`#e${id}>div`).innerHTML=essay(Q.get(id))};
+const keys=id=>Q.get(id).s.flatMap(s=>s.p).map((_,i)=>id+'-'+i);
+
+/* ---------- điều hướng ---------- */
+const V={'hom-nay':[vToday,'hom-nay'],'buoi-hoc':[vDay,'hom-nay'],'hieu-sau':[vDeep,'hoc'],'de-nham':[vPairs,'hoc'],hoc:[vLearn,'hoc'],moc:[vTime,'hoc'],'dai-hoi':[vCongress,'hoc'],'dap-an':[vFind,'hoc'],'trac-nghiem':[vQuiz,'trac-nghiem'],'cau-ngan':[vShort,'cau-ngan'],'tu-luan':[vEssay,'tu-luan']};
+const route=()=>{const [a,b]=location.hash.slice(1).split('/');return [V[a]?a:'hom-nay',b]};
+function draw(){const [a,b]=route();app.innerHTML=V[a][0](+b||0)}
+function render(){
+  const [a,b]=route();
+  if(a==='hoc'&&b){const l=D.lessons.find(x=>x.id===b);if(l)ui.ch=l.ch}
+  if(a==='cau-ngan'&&b)sch=0;
+  draw();
+  document.querySelectorAll('.nav a').forEach(x=>x.getAttribute('href')==='#'+V[a][1]?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  const h=$('h1',app);document.title=a==='hom-nay'?PAGE:`${h?h.textContent:''} · ${PAGE}`;
+  const t=a==='hoc'&&b?$('#'+CSS.escape(b)):a==='tu-luan'&&b?$('#e'+(+b)):a==='cau-ngan'&&b?$('#q'+(+b)):null;
+  if(t){t.scrollIntoView({block:'start'});(t.querySelector('h2,summary')||t).focus({preventScroll:true})}else{scrollTo(0,0);if(render.on&&h)($('#q')||h).focus({preventScroll:true})}
+  render.on=true;
+}
+addEventListener('hashchange',render);
+
+const act={
+  open(d){const q=Q.get(+d.id);if(q.part===1){const g=MC.filter(x=>x.ch===q.ch).map(x=>x.id);begin(g,{sq:false,so:false,at:g.indexOf(q.id),keep:true})}else location.hash=(q.part===2?'cau-ngan/':'tu-luan/')+q.id},
+  lesson(d){startDay(D.lessons.find(l=>l.id===d.id).qs.map(String))},
+  async reset(){if(await ask('Xóa toàn bộ kết quả đã lưu trên máy này? Không khôi phục lại được.','Xóa tiến độ')){const t=st.theme,x=st.exam;st=blank();st.theme=t;st.exam=x;save();render()}},
+  ch(d){ui.ch=+d.v;if(route()[0]==='hoc'&&location.hash!=='#hoc')history.replaceState(null,'','#hoc');render()},
+  tlch(d){ui.tlch=+d.v;draw()},show(d,b){ui.shown.add(+d.v);const li=b.closest('li');li.firstElementChild.outerHTML=`<time class="num" tabindex="-1">${D.timeline[+d.v][1]}</time>`;li.firstElementChild.focus({preventScroll:true})},
+  fch(d){ui.fch=+d.v;draw()},
+  pick(d){pick(+d.v)},go(d){go(+d.v)},finish(){finish()},
+  flag(){const s=st.ses,it=s.items[s.i];it.f=!it.f;save();draw();$('[data-do=flag]').focus({preventScroll:true})},
+  jump(d){const e=$('#r'+d.v);if(e){e.scrollIntoView({block:'center'});e.focus({preventScroll:true})}},
+  redoses(){const s=st.ses;begin(s.items.filter(x=>(s.mode==='thi'||x.p!=null)&&!good(x)).map(x=>x.id))},
+  newses(){st.ses=null;save();render()},
+  sch(d){sch=+d.v;draw()},shortday(){startDay(shortSet().map(q=>q.id))},shortbad(){startDay(shortSet().filter(q=>stateOf(q)==='no').map(q=>q.id))},
+  cue(d){seen.add(d.v);redraw(+d.v.split('-')[0]);$('#p'+d.v).focus({preventScroll:true})},
+  eall(d){keys(+d.id).forEach(k=>seen.add(k));redraw(+d.id);$(`#e${d.id} [data-do=eall]`).focus({preventScroll:true})},
+  enone(d){keys(+d.id).forEach(k=>seen.delete(k));redraw(+d.id);$(`#e${d.id} [data-do=enone]`).focus({preventScroll:true})},
+  theme(){st.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();theme()},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)act[b.dataset.do](b.dataset,b)});
+document.addEventListener('submit',e=>{if(e.target.dataset.form==='quiz'){e.preventDefault();const c=st.cfg,n=takeN();let ids=pool();if(c.sq)ids=shuffle(ids);start(ids.slice(0,n),{mode:c.mode,sq:false,so:c.so,min:Math.min(180,Math.max(1,+c.min||n))})}});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;
+  if(k==='find'){ui.find=t.value;$('#list').innerHTML=list()}
+  else if(k==='ddraft')du.txt=t.value;
+  else if(k==='note'){const v=t.value.trim();if(v)st.note[t.dataset.id]=v;else delete st.note[t.dataset.id];save()}
+  else if(k==='cfg'&&t.name==='min')st.cfg.min=t.value,save();
+});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.in,c=st.cfg;
+  if(k==='hide'){ui.hide=t.checked;ui.shown.clear();draw();$('[data-in=hide]').focus()}
+  else if(k==='cloze'){ui.cloze=t.checked;const y=scrollY;draw();scrollTo(0,y);$('[data-in=cloze]').focus({preventScroll:true})}
+  else if(k==='exam'){st.exam=t.value;save();draw();$('#exam').focus({preventScroll:true})}
+  else if(k==='tick'){du.ticks[+t.dataset.v]=t.checked;$('#tn').innerHTML=`<b>${du.ticks.filter(Boolean).length}/${du.ticks.length} ý</b>`}
+  else if(k==='imp'&&t.files[0]){const f=t.files[0];t.value='';importFile(f)}
+  else if(k==='cfg'&&t.name!=='min'){
+    if(t.name==='ch')c.ch=[1,2,3].filter(x=>x===+t.value?t.checked:c.ch.includes(x));
+    else if(t.type==='checkbox')c[t.name]=t.checked;else c[t.name]=t.value;
+    if(t.name==='n'||t.name==='ch'||t.name==='pool')c.min='';
+    save();const y=scrollY;draw();scrollTo(0,y);$(`[name=${t.name}]${t.type==='radio'||t.name==='ch'?`[value="${t.value}"]`:''}`).focus({preventScroll:true})}
+});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&e.target.dataset.in==='ddraft'&&!du.open){e.preventDefault();act.reveal();return}
+  if(e.ctrlKey||e.metaKey||e.altKey||$('#ask').open||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  const a=route()[0],k=e.key.toLowerCase(),s=st.ses;
+  if(a==='buoi-hoc'&&st.day&&!st.day.end){
+    const n='1234'.indexOf(k),x=k.length===1?Math.max(n,'abcd'.indexOf(k)):-1,free=[...document.querySelectorAll('.paper [data-do=dpick],.paper [data-do=osel],.paper [data-do=gpick]')].filter(b=>!b.hasAttribute('aria-disabled'));
+    if(x>=0&&free[x]){e.preventDefault();free[x].click()}
+    else if(n>=0&&!free.length){const b=$(`.act [data-do=rate][data-v="${n+1}"]`);if(b&&document.querySelectorAll('.act [data-do=rate]').length>1){e.preventDefault();b.click()}}
+    else if(e.key==='Enter'&&!/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)){const b=$('.act .main,.act .best');if(b){e.preventDefault();b.click()}}
+    return;
+  }
+  if(a==='trac-nghiem'&&s&&!s.done){
+    const i='abcd'.indexOf(k),j='1234'.indexOf(k),x=k.length===1?Math.max(i,j):-1;
+    if(x>=0){e.preventDefault();pick(s.items[s.i].r[x])}
+    else if(k==='arrowright'){e.preventDefault();go(s.i+1)}
+    else if(k==='arrowleft'){e.preventDefault();go(s.i-1)}
+  }
+});
+matchMedia('(min-width:960px)').addEventListener('change',e=>{const d=$('.ans');if(d)d.open=e.matches});
+
+/* ================= LỊCH ÔN NGẮT QUÃNG (FSRS-4.5, tham số mặc định) ================= */
+const W=[.4872,1.4003,3.7145,13.8206,5.1618,1.2298,.8975,.031,1.6474,.1367,1.0461,2.1072,.0793,.3246,1.587,.2272,2.8755],FC=19/81;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const recallP=(c,t=today())=>c?Math.pow(1+FC*Math.max(0,t-c.l)/c.s,-.5):0;
+const examIn=()=>{const x=Date.parse(st.exam+'T00:00Z')/864e5-today();return Number.isFinite(x)?x:null};
+const goal=()=>{const x=examIn();return x!=null&&x>=0&&x<=2?.95:.9};
+/* g: 1 quên, 2 mang máng, 3 nhớ chắc. Mỗi ngày mỗi câu chỉ tính một lần vào độ bền trí nhớ. */
+function review(id,g,{intro=false}={}){
+  id=String(id);const t=today();let c=st.c[id];
+  const forget=r=>clamp(W[11]*Math.pow(c.d,-W[12])*(Math.pow(c.s+1,W[13])-1)*Math.exp(W[14]*(1-r)),.1,c.s);
+  const harder=()=>{c.d=clamp(W[7]*W[4]+(1-W[7])*(c.d-W[6]*(g-3)),1,10)};
+  if(!c){
+    c=st.c[id]={s:W[g-1],d:clamp(W[4]-(g-3)*W[5],1,10),n:0,k:g===1?1:0,f:t};
+    if(intro)c.s=Math.min(c.s,1.5);
+    if(st.nd.d!==t)st.nd={d:t,n:0,k:0};
+    if(id[0]!=='k')isDeep(id)?st.nd.k++:st.nd.n++;
+  }else if(c.l===t){if(g===1&&c.g>1){c.s=forget(1);c.k++;harder()}}
+  else{const r=recallP(c,t);
+    if(g===1){c.s=forget(r);c.k++}
+    else c.s*=1+Math.exp(W[8])*(11-c.d)*Math.pow(c.s,-W[9])*(Math.exp(W[10]*(1-r))-1)*(g===2?W[15]:1);
+    harder()}
+  c.g=g;c.l=t;c.n++;c.due=t+Math.max(1,Math.round(c.s/FC*(Math.pow(goal(),-2)-1)));
+  return c;
+}
+/* ---------- thẻ ---------- */
+const isDeep=id=>id[0]==='d'||+id>90;
+const DEEP=D.why2.map((x,i)=>({id:'d'+(i+1),l:x[0],q:x[1],a:x[2]}));
+const BASE=D.lessons.flatMap(l=>l.qs).map(String);
+const DEEPIDS=[...ES.map(q=>String(q.id)),...DEEP.map(x=>x.id)];
+const lessonOf=id=>id[0]==='d'?D.lessons.find(l=>l.id===DEEP[+id.slice(1)-1].l):LESSON[parseInt(id)];
+const groupOf=id=>D.groups.findIndex(g=>g.qs.includes(+id));
+const lv=c=>!c?'':c.g===1?'no':c.s<3?'l1':c.s<14?'l2':'l3';
+const lvName={'':'chưa học',no:'đang quên',l1:'mới nhớ',l2:'khá chắc',l3:'nhớ lâu'};
+const dueText=c=>{const n=c.due-today();return n<=0?'đến hạn ôn':n===1?'ôn lại ngày mai':`ôn lại sau ${n} ngày`};
+
+/* ---------- kế hoạch trong ngày ---------- */
+function plan(){
+  const t=today(),c=st.c,nd=st.nd.d===t?st.nd:{n:0,k:0},x=examIn(),left=x==null||x<0?null:Math.max(1,x-1);
+  const weak=(a,b)=>recallP(c[a])-recallP(c[b]);
+  const due=BASE.filter(i=>c[i]&&c[i].due<=t).sort(weak),un=BASE.filter(i=>!c[i]);
+  const pace=x===0?0:left==null?10:clamp(Math.ceil((un.length+nd.n)/left),5,90);
+  const nw=un.slice(0,Math.max(0,pace-nd.n));
+  /* câu hiểu sâu mở ra sau khi phần đó đã học từ hôm trước, trừ khi sát ngày thi */
+  const ready=i=>{const q=lessonOf(i).qs;return q.filter(j=>c[j]&&(c[j].f<t||left===1)).length/q.length>=.6};
+  const dDue=DEEPIDS.filter(i=>c[i]&&c[i].due<=t).sort(weak),dUn=DEEPIDS.filter(i=>!c[i]);
+  const dp=x===0?0:left==null?1:clamp(Math.ceil((dUn.length+nd.k)/left),1,4);
+  const deep=[...dDue,...dUn.filter(ready).slice(0,Math.max(0,dp-nd.k))];
+  return {due,nw,un,deep,pace,x,total:due.length+nw.length+deep.length};
+}
+const mins=ids=>{const s=ids.reduce((a,i)=>a+(i[0]==='d'?70:i[0]==='k'?55:+i>90?300:+i>60?40:25),0);return Math.max(1,Math.round(s*1.3/60))};
+function spread(a){a=[...a];for(let i=1;i<a.length;i++)if(lessonOf(a[i])===lessonOf(a[i-1])){const j=a.findIndex((x,k)=>k>i&&lessonOf(x)!==lessonOf(a[i-1]));if(j>0)a.splice(i,0,a.splice(j,1)[0])}return a}
+function weave(a,b){const r=[];let i=0,j=0;while(i<a.length||j<b.length){if(j>=b.length||(i<a.length&&i/a.length<=j/b.length))r.push(a[i++]);else r.push(b[j++])}return r}
+function compose(p=plan()){
+  const cap=p.due.length+p.nw.length<=26?26:20;
+  const nw=p.nw.slice(0,Math.max(Math.min(5,p.nw.length),cap-p.due.length)),rv=spread(p.due.slice(0,cap-nw.length));
+  let q=weave(rv,nw);
+  const t=today();
+  if(q.length>=8&&st.xd!==t){const o=orderPick();if(o){q.splice(q.length>>1,0,o);st.xd=t}}
+  const es=p.deep.filter(i=>+i>90),ds=p.deep.filter(i=>i[0]==='d'),deep=q.length?[...ds.slice(0,3),...es.slice(0,1)]:[...ds.slice(0,6),...es.slice(0,2)];
+  for(const d of deep)if(+d>90&&!st.c[d])q.splice(q.length>>1,0,d);else q.push(d);
+  return q;
+}
+function orderPick(){
+  const ok=D.timeline.map((x,i)=>i).filter(i=>(D.timeline[i][3]||[]).some(q=>st.c[q])&&!/^3-2-1930/.test(D.timeline[i][1]));
+  for(const ch of shuffle([1,2,3])){const a=ok.filter(i=>D.timeline[i][0]===ch);if(a.length>=4)return 'o'+shuffle(a).slice(0,4).join('-')}
+  return null;
+}
+async function startDay(q){
+  if(!q.length)return;
+  if(st.day&&!st.day.end&&st.day.ok+st.day.bad.length>2&&!await ask(`Buổi học đang dở còn ${st.day.q.length} câu. Bắt đầu buổi khác?`,'Bắt đầu buổi khác'))return;
+  st.day={q:q.map(String),ok:0,bad:[],g:[],done:0,end:false};du={};save();
+  if(location.hash==='#buoi-hoc')render();else location.hash='buoi-hoc';
+}
+
+/* ---------- trang Hôm nay ---------- */
+const styleChips=()=>`<div class="chips" role="group" aria-label="Kiểu học">${[['full','Học đầy đủ'],['core','Học 20/80']].map(([v,t])=>`<button class="chipb" data-do="style" data-v="${v}" aria-pressed="${st.style===v}">${t}</button>`).join('')}</div>`;
+const keepRow=any=>`<div class="row small keep"><button class="link" data-do="exportp">Tải bản sao lưu</button><button class="link" data-do="importp">Khôi phục từ tệp</button>${any?'<button class="link" data-do="reset">Xóa tiến độ</button>':''}<input type="file" id="imp" data-in="imp" accept=".json,application/json" hidden></div>`;
+function vToday(){
+  if(st.style==='core')return vCore();
+  const p=plan(),s=st.day&&!st.day.end?st.day:null,seen=BASE.filter(i=>st.c[i]),any=seen.length>0,x=p.x;
+  const next=[...BASE,...DEEPIDS].filter(i=>st.c[i]&&st.c[i].due===today()+1).length;
+  const bits=[p.due.length?`<b>${p.due.length} câu</b> đến hạn ôn`:'',p.nw.length?`<b>${p.nw.length} câu</b> mới`:'',p.deep.length?`<b>${p.deep.length} câu</b> tự luận hoặc hiểu sâu`:''].filter(Boolean);
+  const allIds=[...p.due,...p.nw,...p.deep];
+  const lead=!any?'Trang sẽ hỏi từng câu, rồi tự hẹn ngày hỏi lại đúng lúc bạn sắp quên. Bạn chỉ cần mở trang mỗi ngày và bấm một nút.':p.total?`Hôm nay có ${bits.join(', ')}, khoảng ${mins(allIds)} phút.`:`Bạn đã xong phần hôm nay. ${next?`Ngày mai có ${next} câu đến hạn.`:''} Nghỉ một đêm rồi ôn lại sẽ nhớ lâu hơn học thêm ngay bây giờ.`;
+  const mem=Math.round(BASE.reduce((a,i)=>a+recallP(st.c[i]),0)/BASE.length*100);
+  const weakL=seen.length>=12?D.lessons.map(l=>{const q=l.qs.filter(i=>st.c[i]);return {l,n:q.length,bad:q.filter(i=>st.c[i].g===1).length,m:q.reduce((a,i)=>a+(st.c[i].g===1?0:recallP(st.c[i])*Math.min(1,.5+st.c[i].s/20)),0)/(q.length||1)}}).filter(o=>o.n>=3).sort((a,b)=>a.m-b.m).slice(0,3):[];
+  const hard=seen.filter(i=>st.c[i].k>=3).sort((a,b)=>st.c[b].k-st.c[a].k).slice(0,5);
+  const part=(t,qs,note)=>`<div class="part"><h2>${t} <span class="small">${note}</span></h2>${[1,2,3].map(ch=>{const g=qs.filter(q=>q.ch===ch);return g.length?`<div class="blk"><p><b>Chương ${ch}</b> · ${D.chapters[ch].y}</p><div class="cells">${g.map(q=>cell(q.id)).join('')}</div></div>`:''}).join('')||`<div class="blk"><div class="cells">${qs.map(q=>cell(q.id)).join('')}</div></div>`}</div>`;
+  const cnt=a=>a.filter(q=>st.c[q.id]&&st.c[q.id].g>1).length;
+  return `<div class="home"><div><div class="head"><h1 tabindex="-1">Hôm nay</h1>${styleChips()}<p>${lead}</p></div>
+  <div class="row">${s?`<a class="btn main" href="#buoi-hoc">Học tiếp, còn ${s.q.length} câu</a>`:p.total?`<button class="btn main" data-do="study">${any?'Bắt đầu học':'Bắt đầu buổi đầu tiên'}</button>`:p.un.length?'<button class="btn main" data-do="more">Học thêm 10 câu mới</button>':'<button class="btn main" data-do="weak">Ôn 20 câu yếu nhất</button>'}
+  ${seen.length>=10&&(s||p.total||p.un.length)?'<button class="btn" data-do="weak">Ôn 20 câu yếu nhất</button>':''}${any?'':'<a class="btn" href="#hoc">Đọc tóm tắt trước</a>'}</div></div>
+  <aside class="side"><label for="exam"><b>Ngày thi</b></label><input id="exam" class="find" type="date" data-in="exam" value="${esc(st.exam)}">
+  <p class="small">${x==null?'Nhập ngày thi để trang chia đều số câu mới cho kịp.':x<0?'Ngày thi này đã qua.':x===0?'Hôm nay thi. Chỉ nên lướt lại các câu yếu, đừng học câu mới.':`Còn <b>${x} ngày</b>. ${p.un.length?`Học ${p.pace} câu mới mỗi ngày là kịp.`:'Bạn đã học hết câu mới, từ giờ chỉ cần ôn.'}`}</p>
+  ${any?`<p class="small">Ước tính đang nhớ <b>${mem}%</b> của 90 câu trắc nghiệm và câu ngắn.</p>`:''}</aside></div>
+  ${weakL.length||hard.length?`<section class="weak"><h2>Chỗ cần chú ý</h2><ul>${weakL.map(o=>`<li><span>${md(o.l.t)}${o.bad?` <span class="muted small">(đang quên ${o.bad} câu)</span>`:''}</span><span class="row"><a href="#hoc/${o.l.id}">Đọc lại</a><button class="link" data-do="wl" data-id="${o.l.id}">Ôn phần này</button></span></li>`).join('')}${hard.map(i=>`<li><span>Câu ${i}. ${esc(short(Q.get(+i).q))} <span class="muted small">(quên ${st.c[i].k} lần)</span></span><button class="link" data-do="one" data-id="${i}">Học lại câu này</button></li>`).join('')}</ul></section>`:''}
+  <div class="sheet">${part('Phần 1. Trắc nghiệm',MC,`nhớ ${cnt(MC)}/60`)}${part('Phần 2. Câu hỏi ngắn',SH,`nhớ ${cnt(SH)}/30`)}${part('Phần 3. Tự luận',ES,`nhớ ${cnt(ES)}/5`)}
+  <div class="legend"><span><i></i>Chưa học</span><span><i class="no"></i>Đang quên</span><span><i class="l1"></i>Mới nhớ</span><span><i class="l2"></i>Khá chắc</span><span><i class="l3"></i>Nhớ lâu</span></div></div>
+  ${keepRow(any)}`;
+}
+const short=s=>s.length>90?s.slice(0,s.lastIndexOf(' ',88))+'…':s;
+
+/* ---------- buổi học ---------- */
+let du={};
+const parse=raw=>({raw,id:raw.replace(/[*!]$/,''),read:raw.endsWith('*'),again:raw.endsWith('!')});
+function cur(){
+  const raw=st.day.q[0],k=parse(raw);
+  if(du.raw!==raw||du.no!==st.day.done)du={raw,no:st.day.done,txt:'',ticks:null};
+  const n=/^[ogdk]/.test(k.id)?k.id[0]:+k.id>90?'e':+k.id>60?'s':'m',c=st.c[k.id];
+  return {...k,n,c,q:n==='d'?DEEP[+k.id.slice(1)-1]:n==='k'?CORE[+k.id.slice(1)-1]:n==='o'||n==='g'?null:Q.get(+k.id),
+    recall:n==='m'&&!k.again&&!du.opts&&!!c&&c.g>1&&c.s>=3&&c.l<today(),
+    intro:!k.read&&!k.again&&!c&&(n==='s'||n==='e')};
+}
+const tipHtml=id=>`${D.tips[id]?`<p class="tip"><b>Mẹo nhớ.</b> ${md(D.tips[id])}</p>`:''}`;
+function noteHtml(id,offer){
+  const v=st.note[id];
+  if(du.note)return `<label class="lb" for="nt">Mẹo của riêng bạn</label><textarea id="nt" data-in="note" data-id="${id}" style="min-height:64px">${esc(v||'')}</textarea>`;
+  return v?`<p class="tip"><b>Mẹo của bạn.</b> ${esc(v)} <button class="link small" data-do="note">Sửa</button></p>`:offer?`<button class="link small" data-do="note">Ghi mẹo của riêng bạn</button>`:'';
+}
+const explain=q=>`${q.why?`<p>${esc(q.why)}</p>`:''}${tipHtml(q.id)}`;
+const answerOf=q=>/^Tất cả/.test(q.o[q.k])?`<p>Cả ba ý:</p><ul class="all">${q.o.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(q.o[q.k])}</p>`;
+const lessonLink=id=>{const l=lessonOf(id);return `<a class="small" href="#hoc/${l.id}">Đọc phần “${md(l.t)}”</a>`};
+const tag=x=>x.again?'Hỏi lại câu vừa quên':x.read?(st.style==='core'&&CORE.some(c=>c.qs.includes(+x.id))?'Câu hỏi từ thẻ lõi':'Nhớ lại câu vừa đọc'):x.intro||(!x.c&&x.n!=='o'&&x.n!=='g')?'Câu mới':'Ôn lại';
+const head=(x,t)=>`<p class="meta">${t||tag(x)}${x.q&&x.n!=='d'?` · ${x.q.ch?`chương ${x.q.ch}, `:''}câu ${x.q.id}`:''}</p>`;
+const btn=(a,t,c='',v)=>`<button class="btn ${c}" data-do="${a}" ${v!=null?`data-v="${v}"`:''} ${/\bmain\b/.test(c)?'id="nx"':''}>${t}</button>`;
+const rate=(best=0)=>[[1,'Quên','bad'],[2,'Mang máng',''],[3,'Nhớ chắc','good']].map(([v,t,c])=>btn('rate',t,c+(v===best?' best main2':''),v)).join('');
+function found(q){const a=plain(du.txt||'');const ks=D.keys[q.id].map(([l,r])=>[l,!!a.trim()&&new RegExp(r,'s').test(a)]);return {ks,n:ks.filter(k=>k[1]).length,typed:!!a.trim()}}
+/* tự đánh dấu ý tự luận tìm thấy trong bài nháp, so theo cặp âm tiết liền nhau */
+const bi=s=>{const w=plain(s).split(/[^a-z0-9]+/).filter(Boolean);return new Set(w.slice(1).map((x,i)=>w[i]+' '+x))};
+const points=q=>q.s.flatMap((s,i)=>s.p.map((p,j)=>({p,i,j,cue:D.cues[q.id][i][1][j]||(p.t.match(/^([^:]{4,90}):/)||[])[1]})));
+function autoTick(q){const a=bi(du.txt||'');return points(q).map(o=>{const c=bi(o.cue),f=bi(o.p.t+' '+o.p.u.join(' '));const r=s=>[...s].filter(x=>a.has(x)).length/(s.size||1);return r(c)>=.6||r(f)>=.35})}
+const frame=q=>`<div class="frame">${q.s.map((s,i)=>`<p><b>${esc(s.h)}</b><br><mark>${esc(D.cues[q.id][i][0])}</mark></p>`).join('')}</div>`;
+
+function vDay(){
+  const d=st.day;
+  if(!d||(!d.q.length&&!d.end)){return `<div class="head"><h1 tabindex="-1">Chưa có buổi học nào</h1><p>Về trang Hôm nay để bắt đầu.</p></div><a class="btn main" href="#hom-nay">Về trang Hôm nay</a>`}
+  if(d.end)return vDayEnd();
+  const x=cur(),left=d.q.length,bar=`<div class="bar"><h1 class="num" tabindex="-1">Còn ${left} ${st.style==='core'?'mục':'câu'}</h1><button class="link" data-do="pause">Nghỉ ở đây</button></div><div class="prog" aria-hidden="true"><i style="width:${Math.round(d.done/(d.done+left)*100)}%"></i></div>`;
+  let body='',acts='';
+  if(x.n==='m'){
+    const q=x.q;
+    if(x.recall){
+      const all=/^Tất cả/.test(q.o[q.k]);
+      body=`${head(x)}<p class="q" id="q" tabindex="-1">${esc(q.q)}</p>${du.open?`<div class="reveal" id="rv" tabindex="-1"><h2>Đáp án</h2>${answerOf(q)}${explain(q)}${noteHtml(x.id,x.c.k>1)}</div>`:`<p class="muted ask">${all?'Có ba ý. Kể đủ cả ba rồi hãy mở.':'Lần này không có phương án. Nhớ ra rồi hãy mở, chậm một chút cũng được.'}</p>`}`;
+      acts=du.open?rate():btn('reveal','Mở đáp án','main')+btn('opts','Cho xem phương án');
+    }else{
+      du.r=du.r||order(q,true);const lock=du.p!=null,ok=du.p===q.k,gi=groupOf(x.id);
+      body=`${head(x)}<p class="q" id="q" tabindex="-1">${esc(q.q)}</p>${opsHtml(q,du.r,du.p,lock,'dpick')}<div aria-live="polite">${lock?`<div class="why"><p><b>${ok?'Đúng.':'Chưa đúng.'}</b> ${esc(q.why)}</p>${tipHtml(q.id)}${noteHtml(x.id,!ok)}${!ok&&gi>=0&&!d.g.includes(gi)?`<p class="small muted">Lát nữa trang sẽ cho bạn luyện phân biệt: ${esc(D.groups[gi].t)}</p>`:''}<p>${lessonLink(x.id)}</p></div>`:''}</div>`;
+      acts=!lock?'':ok?(x.again||du.opts?btn('rate','Câu tiếp','main sp',x.again?3:2):btn('rate','Tôi đoán','',2)+btn('rate','Tôi nhớ chắc','main sp',3)):btn('rate','Câu tiếp','main sp',1);
+    }
+  }else if(x.n==='s'||x.n==='d'){
+    const q=x.q;
+    if(x.intro){
+      body=`${head(x)}<p class="q" id="q" tabindex="-1">${esc(q.q)}</p><div class="reveal"><h2>Đáp án cần nhớ</h2><p>${q.a.split('\n').map(esc).join('<br>')}</p>${explain(q)}</div><p class="muted ask">Đọc một lượt, nhắm mắt nhẩm lại. Vài câu nữa trang sẽ hỏi.</p>`;
+      acts=btn('read','Đã đọc, lát nữa hỏi tôi','main');
+    }else{
+      const f=x.n==='s'&&du.open?found(q):null,best=f&&f.typed?(f.n===f.ks.length?3:f.n/f.ks.length>=.5?2:1):0;
+      body=`${head(x,x.n==='d'?'Câu để hiểu sâu':'')}<p class="q" id="q" tabindex="-1">${esc(q.q)}</p><label class="lb" for="dr">${x.n==='d'?'Giải thích bằng lời của bạn, gạch vài ý là đủ':'Gõ câu trả lời, không dấu cũng được'}</label><textarea id="dr" data-in="ddraft" ${du.open?'readonly':''}>${esc(du.txt)}</textarea>
+      ${du.open?`<div class="reveal" id="rv" tabindex="-1">${f&&f.typed?`<p class="keysf"><b>Bạn có ${f.n}/${f.ks.length} ý.</b> ${f.ks.map(([l,o])=>`<span class="${o?'g':'x'}">${o?'✓':'✕'} ${esc(l)}</span>`).join(' ')}</p>`:''}<h2>Đáp án</h2><p>${q.a.split('\n').map(esc).join('<br>')}</p>${explain(q)}${noteHtml(x.id,x.n==='s'&&x.c&&x.c.k>0)}<p>${lessonLink(x.id)}</p></div>`:''}`;
+      acts=du.open?rate(best):btn('reveal','Mở đáp án','main');
+    }
+  }else if(x.n==='k'){
+    const q=x.q,reading=!x.c&&!x.again&&!du.hid,rows=f=>`<ul class="all core">${q.p.map(l=>`<li>${f(md(l))}</li>`).join('')}</ul>`;
+    body=`${head({},`${x.again?'Hỏi lại thẻ vừa quên':x.c?'Ôn thẻ lõi':'Thẻ lõi mới'} · phủ ${q.qs.length} câu trong đề`)}<p class="q" id="q" tabindex="-1">${esc(q.t)}</p>${du.open?`<div id="rv" tabindex="-1">${rows(h=>h)}</div>`:rows(reading?h=>h:mask)}<p class="muted ask">${reading?'Đọc chậm một lượt, rồi che từ khóa và tự kể lại.':du.open?'Bạn tự nhớ được bao nhiêu trước khi mở?':'Nói ra phần bị che, rồi bấm từng ô để kiểm tra.'}</p>${noteHtml(x.id,du.open)}`;
+    acts=reading?btn('khide','Che lại, tự nhớ','main'):du.open?rate():btn('reveal','Hiện tất cả','main');
+  }else if(x.n==='e'){
+    const q=x.q,pt=points(q);
+    if(x.intro){
+      body=`${head(x,'Tự luận mới')}<p class="q" id="q" tabindex="-1">${esc(q.q)}</p><div class="reveal"><h2>Khung nhớ</h2><p class="small muted">Mỗi từ là một ý. Thuộc khung trước, chi tiết sẽ tự theo ra.</p>${frame(q)}</div>${q.s.map((s,i)=>`<h3 class="eh">${esc(s.h)}</h3><ul class="all">${pt.filter(o=>o.i===i).map(o=>`<li>${esc(o.p.t).replace(/^[^:]{4,90}:/,'<b>$&</b>')}${o.p.u.length?`<ul>${o.p.u.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:''}</li>`).join('')}</ul>`).join('')}`;
+      acts=btn('read','Đã đọc, cuối buổi hỏi tôi','main');
+    }else{
+      if(du.open&&!du.ticks)du.ticks=autoTick(q);
+      const n=du.ticks?du.ticks.filter(Boolean).length:0;
+      body=`${head(x,'Tự luận')}<p class="q" id="q" tabindex="-1">${esc(q.q)}</p>${du.open?`<div class="reveal" id="rv" tabindex="-1"><h2>Chấm theo dàn ý</h2><p class="small muted">Trang đã chọn sẵn những ý tìm thấy trong bài. Bạn sửa lại cho đúng.</p>${q.s.map((s,i)=>`<h3 class="eh">${esc(s.h)}</h3>${pt.map((o,k)=>o.i===i?`<label class="chk tk"><input type="checkbox" data-in="tick" data-v="${k}" ${du.ticks[k]?'checked':''}><span>${esc(o.p.t).replace(/^[^:]{4,90}:/,'<b>$&</b>')}${o.p.u.length?`<br><span class="small muted">${o.p.u.map(esc).join(' ')}</span>`:''}</span></label>`:'').join('')}`).join('')}<p id="tn" style="margin-top:14px"><b>${n}/${pt.length} ý</b></p></div>`:''}
+      <label class="lb" for="dr">${du.open?'Bài nháp của bạn':'Viết ra mọi ý bạn nhớ, gạch đầu dòng ngắn cũng được'}</label><textarea id="dr" data-in="ddraft" style="min-height:${du.open?92:200}px" ${du.open?'readonly':''}>${esc(du.txt)}</textarea>${du.hint&&!du.open?frame(q):''}`;
+      acts=du.open?btn('erate','Ghi nhận','main'):btn('reveal','Chấm theo dàn ý','main')+(du.hint?'':btn('hint','Gợi ý khung'));
+    }
+  }else if(x.n==='o'){
+    const ids=x.id.slice(1).split('-').map(Number);du.mix=du.mix||shuffle(ids);du.sel=du.sel||[];
+    const right=[...ids].sort((a,b)=>a-b),fin=du.sel.length===ids.length,ok=fin&&du.sel.every((v,i)=>v===right[i]);
+    body=`${head(x,'Dòng thời gian')}<p class="q" id="q" tabindex="-1">Bấm theo thứ tự từ sớm đến muộn</p><ol class="ops">${(fin?right:du.mix).map(i=>{const at=du.sel.indexOf(i),hit=right[at]===i;return `<li><button class="op ord ${fin?(hit?'right':'wrong')+' locked':''}" data-do="osel" data-v="${i}" ${at>=0&&!fin?'aria-pressed="true"':''} ${fin?'aria-disabled="true"':''}><span class="l">${at>=0?at+1:'·'}</span><span>${esc(D.timeline[i][2])}${fin?`<span class="tag num">${D.timeline[i][1]}</span>`:''}</span></button></li>`}).join('')}</ol>${fin?`<div class="why" aria-live="polite"><p><b>${ok?'Đúng thứ tự.':'Chưa đúng.'}</b> ${ok?'':'Danh sách trên đã xếp lại đúng, số ở đầu là thứ tự bạn chọn.'}</p></div>`:''}`;
+    acts=fin?btn('skip','Câu tiếp','main sp'):du.sel.length?btn('oundo','Chọn lại'):'';
+  }else{
+    const g=D.groups[+x.id.slice(1)];du.cl=du.cl||shuffle(g.c).slice(0,Math.min(5,g.c.length));du.i=du.i||0;du.hit=du.hit||0;
+    const c=du.cl[du.i],lock=du.gp!=null;
+    body=`${head(x,`Phân biệt ${du.i+1}/${du.cl.length}`)}<p class="muted">${esc(g.t)}</p><p class="q" id="q" tabindex="-1">${esc(c[0])}</p><div class="pick2">${g.o.map((o,i)=>`<button class="btn ${lock&&i===c[1]?'isr':lock&&i===du.gp?'isw':''}" data-do="gpick" data-v="${i}" ${lock?'aria-disabled="true"':''}>${esc(o)}${lock&&i===c[1]?' ✓':lock&&i===du.gp?' ✕':''}</button>`).join('')}</div>${lock&&(du.gp!==c[1]||du.i===du.cl.length-1)?`<p class="tip"><b>Cách phân biệt.</b> ${esc(g.tip)}</p>`:''}`;
+    acts=lock?btn(du.i<du.cl.length-1?'gnext':'skip','Tiếp','main sp'):'';
+  }
+  return `<div class="day">${bar}<div class="paper">${body}</div><div class="act">${acts}</div></div>`;
+}
+function vDayEnd(){
+  const d=st.day,p=plan(),n=d.ok+d.bad.length,m=[...BASE,...DEEPIDS].filter(i=>st.c[i]&&st.c[i].due===today()+1).length;
+  const core=st.style==='core',cp=core?corePlan():null,u=d.bad.some(i=>i[0]==='k')||core?'mục':'câu';
+  return `<div class="day"><div class="head"><h1 tabindex="-1">Xong buổi này</h1><p>${n?`Bạn nhớ đúng ngay lần đầu <b>${d.ok}/${n}</b> ${u}.`:''} ${d.bad.length?`${d.bad.length} ${u} quên đã được hỏi lại đến khi nhớ, và sẽ gặp lại vào ngày mai.`:''}</p><p>${core?`Bạn đã thuộc <b>${CORE.filter(known).length}/${CORE.length}</b> thẻ lõi, phủ <b>${covered()}/95</b> câu.`:p.total?`Hôm nay còn ${p.total} câu.`:m?`Ngày mai có ${m} câu đến hạn.`:''}</p></div>
+  <div class="row">${core?(cp.length?'<button class="btn main" data-do="coreday">Học tiếp thẻ lõi</button>':''):p.total?'<button class="btn main" data-do="study">Học buổi nữa</button>':''}<a class="btn ${(core?cp.length:p.total)?'':'main'}" href="#hom-nay">Về trang Hôm nay</a></div>
+  ${d.bad.length?`<h2 style="margin:32px 0 12px">Đọc lại trước khi nghỉ</h2>${d.bad.map(i=>{if(i[0]==='k'){const q=CORE[+i.slice(1)-1];return `<div class="qa"><p><b>${esc(q.t)}</b></p><ul class="all">${q.p.map(l=>`<li>${md(l)}</li>`).join('')}</ul></div>`}const q=i[0]==='d'?DEEP[+i.slice(1)-1]:Q.get(+i);return `<div class="qa"><p>${esc(q.q)}</p>${q.o?`<div class="a g2">${answerOf(q)}</div>`:q.a?`<div class="a g2"><p>${q.a.split('\n').map(esc).join('<br>')}</p></div>`:frame(q)}${tipHtml(i)}${st.note[i]?`<p class="tip"><b>Mẹo của bạn.</b> ${esc(st.note[i])}</p>`:''}</div>`}).join('')}`:''}</div>`;
+}
+/* hết một câu: ghi nhận, xếp lại câu quên sau vài câu khác */
+function next(g){
+  const d=st.day,x=cur();d.q.shift();
+  if(g){
+    review(x.id,g,{intro:x.read});
+    if(!x.again)g>1?d.ok++:d.bad.push(x.id);
+    if(g===1){
+      d.q.splice(Math.min(d.q.length,4),0,x.id+'!');
+      const gi=x.n==='m'?groupOf(x.id):-1;
+      if(gi>=0&&!d.g.includes(gi)){d.g.push(gi);d.q.splice(Math.min(d.q.length,2),0,'g'+gi)}
+    }
+  }
+  step();
+}
+function step(){const d=st.day;d.done++;du={};if(!d.q.length)d.end=true;save();draw();(($('#q')||$('h1',app))).focus({preventScroll:true});scrollTo(0,0)}
+const dayFocus=s=>{const e=$(s);if(e){e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'})}};
+const pass=(ids,n)=>ids.sort((a,b)=>recallP(st.c[a])*Math.min(1,.4+st.c[a].s/20)-recallP(st.c[b])*Math.min(1,.4+st.c[b].s/20)).slice(0,n);
+const bump=f=>{const y=scrollY;draw();scrollTo(0,y);if(f)dayFocus(f)};
+const studyAct={
+  study(){startDay(compose())},
+  more(){startDay(plan().un.slice(0,10))},
+  weak(){startDay(spread(pass(BASE.filter(i=>st.c[i]),20)))},
+  wl(d){startDay(D.lessons.find(l=>l.id===d.id).qs.map(String))},
+  one(d){startDay([d.id])},
+  drill(d){startDay(['g'+d.v])},
+  pause(){save();location.hash='hom-nay'},
+  reveal(){du.open=true;bump('#rv')},
+  opts(){du.opts=true;bump('#q')},hint(){du.hint=true;bump('#dr')},
+  dpick(d){if(du.p!=null)return;du.p=+d.v;fresh=true;bump('#nx');fresh=false;const w=$('.why');if(w)w.scrollIntoView({block:'nearest'})},
+  rate(d){next(+d.v)},
+  erate(){const r=du.ticks.filter(Boolean).length/du.ticks.length;next(r>=.8?3:r>=.5?2:1)},
+  read(){const d=st.day,x=cur();d.q.shift();d.q.splice(x.n==='e'?d.q.length:Math.min(d.q.length,4),0,x.id+'*');step()},
+  skip(){next(0)},
+  osel(d){const v=+d.v;if(du.sel.length===du.mix.length)return;const i=du.sel.indexOf(v);i<0?du.sel.push(v):du.sel.splice(i,1);if(du.sel.length===du.mix.length-1)du.sel.push(du.mix.find(k=>!du.sel.includes(k)));bump(du.sel.length===du.mix.length?'#nx':`[data-do=osel][data-v="${v}"]`)},
+  oundo(){du.sel=[];bump('#q')},
+  gpick(d){if(du.gp!=null)return;du.gp=+d.v;if(du.gp===du.cl[du.i][1])du.hit++;bump('#nx')},
+  gnext(){du.i++;du.gp=null;bump('#q')},
+  note(){du.note=true;bump('#nt')},
+  exportp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));a.download='tien-do-lich-su-dang.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},
+  importp(){$('#imp').click()},
+};
+async function importFile(f){
+  let s;try{s=JSON.parse(await f.text())}catch(e){}
+  const okc=s&&s.v===2&&s.c&&typeof s.c==='object'&&Object.entries(s.c).every(([k,c])=>/^([dk]?\d+)$/.test(k)&&c&&[c.s,c.d,c.l,c.due,c.g].every(Number.isFinite));
+  if(!okc){await ask('Tệp này không phải bản sao lưu tiến độ của trang.','Đã hiểu');return}
+  if(!await ask(`Thay tiến độ hiện tại bằng bản sao lưu (${Object.keys(s.c).length} câu đã học)?`,'Khôi phục'))return;
+  const b=blank();st={...b,...s,cfg:{...b.cfg,...s.cfg}};st.day=null;save();theme();render();
+}
+
+/* ---------- Hiểu sâu, Dễ nhầm ---------- */
+const openChain={1:1,2:1,3:1};
+function vDeep(){
+  const ch=ui.ch,c=D.chains[ch],n=openChain[ch],ds=DEEP.filter(x=>lessonOf(x.id).ch===ch);
+  return `${sub('hieu-sau')}<div class="head"><h1 tabindex="-1">Hiểu sâu chương ${ch}</h1><p>Nhớ lịch sử dễ nhất khi biết việc này dẫn tới việc kia. Trước khi bấm, hãy đoán bước tiếp theo.</p>${chs(ch,'ch')}</div>
+  <ol class="chain">${c.slice(0,n).map(([t,y,w],i)=>`<li><div class="ev"><b>${esc(t)}</b><span class="muted small num">${y}</span></div>${w?`<p class="lk">${esc(w)}</p>`:''}</li>`).join('')}</ol>
+  <div class="row" style="margin-bottom:40px">${n<c.length?`<button class="btn main" data-do="chain">Điều gì xảy ra tiếp?</button><button class="btn" data-do="chainall">Hiện tất cả</button>`:'<button class="btn" data-do="chainno">Che lại từ đầu</button>'}</div>
+  <h2 style="margin-bottom:12px">Câu hỏi vì sao</h2>${ds.map(x=>`<details class="es"><summary>${esc(x.q)}</summary><div><p>${esc(x.a)}</p></div></details>`).join('')}
+  <div class="row" style="margin-top:16px"><button class="btn" data-do="deepday">Tự trả lời ${ds.length} câu này</button></div>`;
+}
+function vPairs(){return `${sub('de-nham')}<div class="head"><h1 tabindex="-1">Dễ nhầm</h1><p>Nhiều câu sai chỉ vì nhầm hai thứ giống nhau. Luyện phân biệt từng nhóm, mỗi nhóm chưa tới một phút.</p></div>
+  ${D.groups.map((g,i)=>`<div class="qa pr"><div><h2>${esc(g.t)}</h2><p class="a">${esc(g.tip)}</p></div><button class="btn" data-do="drill" data-v="${i}">Luyện phân biệt</button></div>`).join('')}`}
+Object.assign(studyAct,{
+  chain(){openChain[ui.ch]++;bump('.chain');$('.chain li:last-child').scrollIntoView({block:'nearest'})},
+  chainall(){openChain[ui.ch]=99;bump()},chainno(){openChain[ui.ch]=1;bump()},
+  deepday(){startDay(DEEP.filter(x=>lessonOf(x.id).ch===ui.ch).map(x=>x.id))},
+  cloze(d,b){b.outerHTML=`<mark>${b.dataset.t}</mark>`;if(route()[0]==='buoi-hoc'&&!$('.paper .cloze'))act.reveal()},
+  style(d){st.style=d.v;save();draw();$(`[data-do=style][data-v=${d.v}]`).focus({preventScroll:true})},
+  cmin(d){ui.min=+d.v;bump(`[data-do=cmin][data-v="${d.v}"]`)},
+  coreday(){startDay(composeCore(corePlan()))},
+  coreone(d){startDay(composeCore([CORE[+d.v]]))},
+  corerest(){startDay(restIds())},
+  khide(){du.hid=true;bump('#q')},
+  prove(){begin(shuffle(MC.map(q=>q.id)).slice(0,40),{mode:'thi',min:40})},
+});
+
+/* ================= KIỂU HỌC 20/80: thẻ lõi ================= */
+const CORE=D.core.map((c,i)=>({...c,n:i,id:'k'+(i+1)}));
+const known=c=>!!st.c[c.id]&&st.c[c.id].g>1;
+const covered=()=>new Set(CORE.filter(known).flatMap(c=>c.qs)).size;
+const restIds=()=>D.bank.map(q=>q.id).filter(i=>!CORE.some(c=>c.qs.includes(i)));
+/* thẻ phủ nhiều câu đứng trước, bằng nhau thì ưu tiên khung tự luận rồi theo thời gian */
+const BYGAIN=[...CORE].sort((a,b)=>b.qs.length-a.qs.length||(b.ch===0)-(a.ch===0)||a.n-b.n);
+const SEC={due:80,nw:120};
+function corePlan(m=ui.min){
+  const t=today(),due=CORE.filter(c=>st.c[c.id]&&st.c[c.id].due<=t).sort((a,b)=>recallP(st.c[a.id])-recallP(st.c[b.id])),nw=BYGAIN.filter(c=>!st.c[c.id]);
+  let left=m*60;const r=[];
+  for(const c of [...due,...nw]){const s=st.c[c.id]?SEC.due:SEC.nw;if(r.length&&s>left)break;r.push(c);left-=s}
+  return r;
+}
+/* sau mỗi thẻ, xen câu hỏi thật của thẻ đó vào giữa các thẻ sau */
+function composeCore(cards){
+  const it=[];
+  cards.forEach((c,i)=>{
+    it.push([3*i,c.id]);
+    const score=q=>st.c[q]?recallP(st.c[q])+1:+q>60?.5:0;
+    c.qs.filter(q=>q<=90).sort((a,b)=>score(a)-score(b)).slice(0,st.c[c.id]?1:2).forEach((q,j)=>it.push([3*i+4.5+4*j,st.c[q]?String(q):q+'*']));
+  });
+  return it.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+}
+function vCore(){
+  const s=st.day&&!st.day.end?st.day:null,x=examIn(),cp=corePlan(),nk=CORE.filter(known).length,cov=covered(),any=Object.keys(st.c).length>0;
+  const nw=cp.filter(c=>!st.c[c.id]),old=cp.length-nw.length,unread=CORE.filter(c=>!st.c[c.id]).length,tot=CORE.reduce((a,c)=>a+c.qs.length,0);
+  const all=MC.filter(q=>q.o.some(o=>/^Tất cả/.test(o))),hit=all.filter(q=>/^Tất cả/.test(q.o[q.k])).length;
+  const bits=[old?`ôn lại <b>${old} thẻ</b>`:'',nw.length?`học <b>${nw.length} thẻ mới</b>, phủ thêm <b>${nw.reduce((a,c)=>a+c.qs.length,0)} câu</b>`:''].filter(Boolean).join(', ');
+  let sum=0,mark=0;
+  return `<div class="home"><div><div class="head"><h1 tabindex="-1">Hôm nay</h1>${styleChips()}
+  <p>${CORE.length} thẻ lõi dài khoảng ${D.coreStat}% lượng chữ của bộ đề, nhưng chứa đáp án hoặc khung ý của <b>${tot}/95 câu</b>. Học phần này trước, phần còn lại để sau.</p></div>
+  ${cp.length?`<p style="margin-bottom:8px"><b>Bạn có bao nhiêu thời gian?</b></p><div class="chips" role="group" aria-label="Thời gian học">${[10,20,40].map(m=>`<button class="chipb" data-do="cmin" data-v="${m}" aria-pressed="${ui.min===m}">${m} phút</button>`).join('')}</div>
+  <p style="margin:12px 0 16px">Trong ${ui.min} phút: ${bits}.</p>`:`<p style="margin-bottom:16px">${unread?'':'Bạn đã học hết thẻ lõi và chưa thẻ nào đến hạn ôn. Thi thử để xem thẻ lõi đưa bạn tới đâu.'}</p>`}
+  <div class="row">${s?`<a class="btn main" href="#buoi-hoc">Học tiếp, còn ${s.q.length} mục</a>`:''}${cp.length?`<button class="btn ${s?'':'main'}" data-do="coreday">${s?'Bắt đầu buổi 20/80 mới':'Bắt đầu học'}</button>`:`<button class="btn ${s?'':'main'}" data-do="prove">Thi thử 40 câu</button>`}</div></div>
+  <aside class="side"><label for="exam"><b>Ngày thi</b></label><input id="exam" class="find" type="date" data-in="exam" value="${esc(st.exam)}">
+  <p class="small">${x==null?'Nhập ngày thi để biết mỗi ngày cần học mấy thẻ.':x<0?'Ngày thi này đã qua.':x===0?'Hôm nay thi. Chỉ ôn lại thẻ đã học.':`Còn <b>${x} ngày</b>. ${unread?`Mỗi ngày ${Math.ceil(unread/Math.max(1,x-1))} thẻ mới là kịp.`:'Bạn đã học hết thẻ, chỉ cần ôn khi đến hạn.'}`}</p>
+  <p class="small">Đã thuộc <b>${nk}/${CORE.length} thẻ</b>, phủ <b>${cov}/95 câu</b>.</p></aside></div>
+  <h2 style="margin:36px 0 4px">Thẻ lõi, đáng học nhất xếp trước</h2><p class="small muted" style="margin-bottom:14px">“Tới đây” là số câu trong đề đã được phủ nếu học từ thẻ đầu đến thẻ đó.</p>
+  ${BYGAIN.map(c=>{sum+=c.qs.length;const k=st.c[c.id],m=mark<1&&sum>=48?(mark=1,'Dừng ở đây là đã phủ hơn một nửa bộ đề.'):mark<2&&sum>=76?(mark=2,'Dừng ở đây là đã phủ hơn 80% bộ đề.'):'';
+    return `<details class="es kc"><summary><span class="kt">${esc(c.t)} <span class="small muted">(${k?`${lvName[lv(k)]}, ${dueText(k)}`:'chưa học'})</span></span><span class="small kn num">${c.qs.length} câu, tới đây ${sum}/95</span></summary><div><ul class="all">${c.p.map(l=>`<li>${md(l)}</li>`).join('')}</ul><div class="rel"><p class="small muted lab">Câu trong đề mà thẻ này phủ</p><div class="set">${c.qs.map(cell).join('')}</div><button class="btn" data-do="coreone" data-v="${c.n}">Học thẻ này</button></div></div></details>${m?`<p class="mid">${m}</p>`:''}`}).join('')}
+  <div class="qa" style="margin-top:28px"><h2>${restIds().length} câu nằm ngoài thẻ lõi</h2><p class="small" style="margin:4px 0 12px">Những câu này đứng riêng lẻ, học sau khi đã thuộc các thẻ trên.</p><div class="rel" style="border:0;padding:0;margin:0"><div class="set">${restIds().map(cell).join('')}</div><button class="btn" data-do="corerest">Học ${restIds().length} câu này</button></div></div>
+  <div class="qa"><h2>Khi bí trong phòng thi</h2><p class="small" style="margin-top:4px">Trong bộ đề này, ${hit===all.length?`cả ${hit}`:`${hit}/${all.length}`} câu có phương án “Tất cả…” đều có đáp án là chính phương án đó. Chỉ dùng khi không nhớ, vì đề thật có thể đổi.</p></div>
+  ${keepRow(any)}`;
+}
+Object.assign(act,studyAct);
+migrate();save();theme();render();
+</script>
+</body>
+</html>
